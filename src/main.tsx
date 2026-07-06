@@ -1,3 +1,4 @@
+import '@vly-ai/integrations';
 import { Toaster } from "@/components/ui/sonner";
 import { VlyToolbar } from "../vly-toolbar-readonly.tsx";
 import { InstrumentationProvider } from "@/instrumentation.tsx";
@@ -13,6 +14,14 @@ import "./types/global.d.ts";
 const Landing = lazy(() => import("./pages/Landing.tsx"));
 const AuthPage = lazy(() => import("./pages/Auth.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
+const DashboardHome = lazy(() => import("./pages/DashboardHome.tsx"));
+const Certificates = lazy(() => import("./pages/Certificates.tsx"));
+const Templates = lazy(() => import("./pages/Templates.tsx"));
+const Participants = lazy(() => import("./pages/Participants.tsx"));
+const Settings = lazy(() => import("./pages/Settings.tsx"));
+const VerifyCertificate = lazy(() => import("./pages/VerifyCertificate.tsx"));
+const DashboardLayout = lazy(() => import("./components/DashboardLayout.tsx"));
+const AuthGuard = lazy(() => import("./components/AuthGuard.tsx"));
 
 // Simple loading fallback for route transitions
 function RouteLoading() {
@@ -61,7 +70,17 @@ createRoot(document.getElementById("root")!).render(
           <Suspense fallback={<RouteLoading />}>
             <Routes>
               <Route path="/" element={<Landing />} />
-              <Route path="/auth" element={<AuthPage redirectAfterAuth="/" />} /> {/* TODO: change redirect after auth to correct page */}
+              <Route path="/auth" element={<AuthPage redirectAfterAuth="/dashboard" />} />
+              <Route path="/verify" element={<VerifyCertificate />} />
+              <Route path="/verify/:id" element={<VerifyCertificate />} />
+              
+              {/* Protected Dashboard Routes */}
+              <Route path="/dashboard" element={<AuthGuard><DashboardLayout><DashboardHome /></DashboardLayout></AuthGuard>} />
+              <Route path="/dashboard/certificates" element={<AuthGuard><DashboardLayout><Certificates /></DashboardLayout></AuthGuard>} />
+              <Route path="/dashboard/templates" element={<AuthGuard><DashboardLayout><Templates /></DashboardLayout></AuthGuard>} />
+              <Route path="/dashboard/participants" element={<AuthGuard><DashboardLayout><Participants /></DashboardLayout></AuthGuard>} />
+              <Route path="/dashboard/settings" element={<AuthGuard><DashboardLayout><Settings /></DashboardLayout></AuthGuard>} />
+              
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

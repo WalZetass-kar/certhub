@@ -2,42 +2,124 @@ import { authTables } from "@convex-dev/auth/server";
 import { defineSchema, defineTable } from "convex/server";
 import { Infer, v } from "convex/values";
 
-// default user roles. can add / remove based on the project as needed
 export const ROLES = {
   ADMIN: "admin",
   USER: "user",
-  MEMBER: "member",
+  OWNER: "owner",
+  EDITOR: "editor",
+  VIEWER: "viewer",
 } as const;
 
 export const roleValidator = v.union(
   v.literal(ROLES.ADMIN),
   v.literal(ROLES.USER),
-  v.literal(ROLES.MEMBER),
+  v.literal(ROLES.OWNER),
+  v.literal(ROLES.EDITOR),
+  v.literal(ROLES.VIEWER),
 );
 export type Role = Infer<typeof roleValidator>;
 
+export const certificateStatusValidator = v.union(
+  v.literal("draft"),
+  v.literal("issued"),
+  v.literal("verified"),
+  v.literal("expired"),
+);
+
 const schema = defineSchema(
   {
-    // default auth tables using convex auth.
-    ...authTables, // do not remove or modify
+    ...authTables,
 
-    // the users table is the default users table that is brought in by the authTables
     users: defineTable({
-      name: v.optional(v.string()), // name of the user. do not remove
-      image: v.optional(v.string()), // image of the user. do not remove
-      email: v.optional(v.string()), // email of the user. do not remove
-      emailVerificationTime: v.optional(v.number()), // email verification time. do not remove
-      isAnonymous: v.optional(v.boolean()), // is the user anonymous. do not remove
+      name: v.optional(v.string()),
+      image: v.optional(v.string()),
+      email: v.optional(v.string()),
+      emailVerificationTime: v.optional(v.number()),
+      isAnonymous: v.optional(v.boolean()),
+      role: v.optional(roleValidator),
+      organizationId: v.optional(v.id("organizations")),
+    })
+      .index("email", ["email"])
+      .index("organizationId", ["organizationId"]),
 
-      role: v.optional(roleValidator), // role of the user. do not remove
-    }).index("email", ["email"]), // index for the email. do not remove or modify
+    organizations: defineTable({
+      name: v.string(),
+      slug: v.string(),
+      logo: v.optional(v.string()),
+      address: v.optional(v.string()),
+      website: v.optional(v.string()),
+      email: v.optional(v.string()),
+      contactPerson: v.optional(v.string()),
+      plan: v.union(v.literal("free"), v.literal("pro"), v.literal("enterprise")),
+      certificateCount: v.optional(v.number()),
+      verifiedCount: v.optional(v.number()),
+    })
+      .index("slug", ["slug"]),
 
-    // add other tables here
+    templates: defineTable({
+      name: v.string(),
+      category: v.string(),
+      description: v.optional(v.string()),
+      organizationId: v.id("organizations"),
+      backgroundUrl: v.optional(v.string()),
+      isPremium: v.boolean(),
+      isFavorite: v.boolean(),
+      usageCount: v.number(),
+      elements: v.optional(v.array(v.object({
+        type: v.string(),
+        x: v.number(),
+        y: v.number(),
+        width: v.number(),
+        height: v.number(),
+        fontSize: v.optional(v.number()),
+        fontFamily: v.optional(v.string()),
+        fontWeight: v.optional(v.string()),
+        color: v.optional(v.string()),
+        opacity: v.optional(v.number()),
+        rotation: v.optional(v.number()),
+        content: v.optional(v.string()),
+      }))),
+    })
+      .index("organizationId", ["organizationId"])
+      .index("category", ["category"]),
 
-    // tableName: defineTable({
-    //   ...
-    //   // table fields
-    // }).index("by_field", ["field"])
+    certificates: defineTable({
+      certificateId: v.string(),
+      recipientName: v.string(),
+      recipientEmail: v.optional(v.string()),
+      eventName: v.string(),
+      description: v.optional(v.string()),
+      issueDate: v.string(),
+      organizationId: v.id("organizations"),
+      templateId: v.id("templates"),
+      status: certificateStatusValidator,
+      verificationCode: v.string(),
+      metadata: v.optional(v.object({})),
+    })
+      .index("organizationId", ["organizationId"])
+      .index("certificateId", ["certificateId"])
+      .index("verificationCode", ["verificationCode"])
+      .index("status", ["status"]),
+
+    participants: defineTable({
+      name: v.string(),
+      email: v.string(),
+      organizationId: v.id("organizations"),
+      metadata: v.optional(v.object({})),
+      certificateCount: v.optional(v.number()),
+    })
+      .index("organizationId", ["organizationId"])
+      .index("email", ["email"]),
+
+    teams: defineTable({
+      organizationId: v.id("organizations"),
+      userId: v.id("users"),
+      role: v.union(v.literal("owner"), v.literal("admin"), v.literal("editor"), v.literal("viewer")),
+      invitedEmail: v.optional(v.string()),
+      status: v.union(v.literal("active"), v.literal("pending"), v.literal("declined")),
+    })
+      .index("organizationId", ["organizationId"])
+      .index("userId", ["userId"]),
   },
   {
     schemaValidation: false,
