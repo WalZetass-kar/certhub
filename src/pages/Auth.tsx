@@ -7,10 +7,10 @@ import {
 } from "@/components/ui/input-otp";
 import { useAuth } from "@/hooks/use-auth";
 import logo from "@/assets/logo.svg";
-import { ArrowRight, Loader2, Mail, UserX, Sparkles, Award } from "lucide-react";
+import { ArrowRight, Loader2, Mail, UserX, Award } from "lucide-react";
 import { Suspense, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
 interface AuthProps {
   redirectAfterAuth?: string;

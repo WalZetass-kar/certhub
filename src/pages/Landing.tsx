@@ -38,7 +38,7 @@ const staggerContainer = {
 function Section({ id, children, className = "" }: { id?: string; children: React.ReactNode; className?: string }) {
   return (
     <section id={id} className={`py-32 lg:py-40 ${className}`}>
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-24">
         {children}
       </div>
     </section>
@@ -93,7 +93,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.3, ease }}
             className="overflow-hidden"
           >
             <p className="pb-6 text-white/50 text-sm leading-relaxed max-w-2xl">{answer}</p>
@@ -220,7 +220,7 @@ function SectionHeading({ label, title, description }: { label: string; title: s
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.5, ease }}
       className="max-w-xl mb-16 lg:mb-20"
     >
       <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7A0C12] mb-4 block">
@@ -241,7 +241,7 @@ function SectionHeading({ label, title, description }: { label: string; title: s
 function Footer() {
   return (
     <footer className="border-t border-white/[0.06]">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-16 lg:py-20">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-24 py-16 lg:py-20">
         <div className="grid grid-cols-12 gap-8 lg:gap-12">
           <div className="col-span-12 lg:col-span-4">
             <div className="flex items-center gap-3 mb-6">
@@ -383,7 +383,7 @@ function CertificateCard() {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.8, delay: 0.5, ease }}
       className="absolute -bottom-8 -right-4 lg:-bottom-12 lg:-right-8 w-44 lg:w-56 rounded-xl border border-white/[0.08] bg-[#151515] p-4 shadow-xl shadow-black/30"
     >
       <div className="flex items-center gap-2 mb-3">
@@ -455,7 +455,7 @@ function Hero() {
   const y = useTransform(scrollYProgress, [0, 1], [0, 100]);
 
   return (
-    <section
+    <motion.section
       ref={ref}
       className="relative min-h-screen flex items-center overflow-hidden"
       style={{ opacity }}
@@ -473,7 +473,7 @@ function Hero() {
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.8, ease }}
             className="lg:col-span-6"
             style={{ y }}
           >
@@ -533,7 +533,7 @@ function Hero() {
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.8, delay: 0.2, ease }}
             className="lg:col-span-6 relative"
             style={{ y }}
           >
@@ -561,7 +561,7 @@ function Hero() {
 function TrustBar() {
   return (
     <div className="border-y border-white/[0.06] py-12 lg:py-14">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-24">
         <p className="text-xs text-white/30 text-center uppercase tracking-[0.15em] mb-8">
           Trusted by leading organizations
         </p>
@@ -671,10 +671,105 @@ function DashboardPreview() {
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.7, ease }}
         className="max-w-4xl"
       >
         <DashboardMockup />
+      </motion.div>
+    </Section>
+  );
+}
+
+// ─── Certificate Editor Preview ────────────────────────────────────────────
+
+function EditorPreview() {
+  return (
+    <Section className="bg-white/[0.01]">
+      <SectionHeading
+        label="Certificate Editor"
+        title="Design certificates with powerful editing tools"
+        description="Drag-and-drop editor with real-time preview. Add text, images, QR codes, and signatures with pixel-perfect control."
+      />
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7, ease }}
+        className="max-w-5xl"
+      >
+        <div className="rounded-2xl border border-white/[0.06] bg-[#0A0A0A] overflow-hidden shadow-2xl shadow-black/40">
+          {/* Editor Top Bar */}
+          <div className="flex items-center gap-2 px-4 h-10 border-b border-white/[0.06]">
+            <div className="flex gap-1.5">
+              <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
+              <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
+              <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
+            </div>
+            <div className="flex items-center gap-1 ml-4">
+              {["Design", "Elements", "Text", "Upload"].map((tab) => (
+                <span key={tab} className={`text-[10px] px-3 py-1 rounded-md ${tab === "Design" ? "bg-white/[0.08] text-white/80" : "text-white/30 hover:text-white/60"}`}>
+                  {tab}
+                </span>
+              ))}
+            </div>
+          </div>
+          {/* Editor Body - 3 column layout */}
+          <div className="grid grid-cols-12 min-h-[400px] lg:min-h-[500px]">
+            {/* Left Sidebar - Tools */}
+            <div className="col-span-3 border-r border-white/[0.06] p-4 space-y-3">
+              <div className="text-[10px] font-medium text-white/40 uppercase tracking-[0.1em]">Elements</div>
+              {[
+                { label: "Text", icon: FileText },
+                { label: "Image", icon: Image },
+                { label: "QR Code", icon: QrCode },
+                { label: "Shape", icon: Layout },
+              ].map((el) => {
+                const Icon = el.icon;
+                return (
+                  <div key={el.label} className="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-white/[0.04] text-white/40 hover:text-white/70 transition-all cursor-pointer">
+                    <Icon className="w-3.5 h-3.5" />
+                    <span className="text-xs">{el.label}</span>
+                  </div>
+                );
+              })}
+            </div>
+            {/* Center Canvas */}
+            <div className="col-span-6 bg-white/[0.02] flex items-center justify-center p-6">
+              <div className="w-full max-w-[300px] aspect-[1.4/1] rounded-lg border-2 border-dashed border-white/[0.08] bg-white/[0.02] flex flex-col items-center justify-center">
+                <Award className="w-8 h-8 text-white/10 mb-2" />
+                <div className="w-24 h-1.5 rounded bg-white/[0.06] mb-1.5" />
+                <div className="w-16 h-1 rounded bg-white/[0.04]" />
+              </div>
+            </div>
+            {/* Right Property Panel */}
+            <div className="col-span-3 border-l border-white/[0.06] p-4 space-y-4">
+              <div className="text-[10px] font-medium text-white/40 uppercase tracking-[0.1em]">Properties</div>
+              {[
+                { label: "Font Size", width: "w-3/4" },
+                { label: "Color", width: "w-1/2" },
+                { label: "Opacity", width: "w-2/3" },
+              ].map((prop) => (
+                <div key={prop.label} className="space-y-1.5">
+                  <div className="text-[10px] text-white/30">{prop.label}</div>
+                  <div className={`h-1.5 rounded bg-white/[0.06] ${prop.width}`} />
+                </div>
+              ))}
+              <div className="pt-2">
+                <div className="flex items-center gap-2">
+                  <div className="w-5 h-5 rounded bg-[#7A0C12]/20 flex items-center justify-center">
+                    <span className="text-[8px] text-[#7A0C12] font-bold">B</span>
+                  </div>
+                  <div className="w-5 h-5 rounded bg-white/[0.04] flex items-center justify-center">
+                    <span className="text-[8px] text-white/40 italic">I</span>
+                  </div>
+                  <div className="w-5 h-5 rounded bg-white/[0.04] flex items-center justify-center">
+                    <span className="text-[8px] text-white/40 underline">U</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </motion.div>
     </Section>
   );
@@ -716,7 +811,7 @@ function VerificationPreview() {
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.7, ease }}
         className="max-w-lg"
       >
         <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-8 lg:p-10 text-center">
@@ -849,7 +944,7 @@ function FAQ() {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.5, ease }}
         className="max-w-2xl"
       >
         {faqs.map((faq) => (
@@ -866,12 +961,12 @@ function CTA() {
   const navigate = useNavigate();
   return (
     <section className="py-24 lg:py-32">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-24">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.6, ease }}
           className="relative rounded-3xl border border-[#7A0C12]/20 bg-gradient-to-br from-[#7A0C12]/5 to-transparent p-10 lg:p-16 xl:p-20 overflow-hidden"
         >
           <div className="absolute top-0 right-0 w-[300px] h-[300px] rounded-full bg-[#7A0C12]/5 blur-[100px]" />
@@ -917,6 +1012,7 @@ export default function Landing() {
       <Features />
       <HowItWorks />
       <DashboardPreview />
+      <EditorPreview />
       <TemplatesPreview />
       <VerificationPreview />
       <Pricing />
