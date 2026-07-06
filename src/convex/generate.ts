@@ -12,10 +12,10 @@ export const generatePdf = action({
     if (!cert) throw new Error("Certificate not found");
     const c = cert as Doc<"certificates">;
 
-    const org = await ctx.runQuery(api.organizations.get, { id: c.organizationId });
-    const template = await ctx.runQuery(api.templates.get, { id: c.templateId });
+    const org: any = await ctx.runQuery(api.organizations.get, { id: c.organizationId });
+    const template: any = await ctx.runQuery(api.templates.get, { id: c.templateId });
 
-    const pdfContent = `
+    const pdfContent: string = `
       CERTHUB CERTIFICATE
       ===================
       

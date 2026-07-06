@@ -56,7 +56,7 @@ export default function Certificates() {
     if (selectedIds.size === filtered.length) {
       setSelectedIds(new Set());
     } else {
-      setSelectedIds(new Set(filtered.map(c => c._id)));
+      setSelectedIds(new Set(filtered.map((c: any) => c._id)));
     }
   };
 
@@ -107,7 +107,7 @@ export default function Certificates() {
             Export
           </Button>
           <Button
-            onClick={() => navigate("/dashboard/certificates/new")}
+            onClick={() => navigate("/dashboard/editor")}
             className="bg-[#7A0C12] hover:bg-[#7A0C12]/90 text-white rounded-xl h-10 text-sm"
           >
             <Plus className="w-4 h-4 mr-2" />
@@ -215,7 +215,7 @@ export default function Certificates() {
                   </td>
                 </tr>
               ) : (
-                filtered.map((cert, i) => (
+                filtered.map((cert: any, i: number) => (
                   <motion.tr
                     key={cert._id}
                     initial={{ opacity: 0 }}

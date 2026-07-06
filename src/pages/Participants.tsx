@@ -46,7 +46,7 @@ export default function Participants() {
     if (selectedIds.size === filtered.length) {
       setSelectedIds(new Set());
     } else {
-      setSelectedIds(new Set(filtered.map(p => p._id)));
+      setSelectedIds(new Set(filtered.map((p: any) => p._id)));
     }
   };
 
@@ -73,7 +73,7 @@ export default function Participants() {
 
   const handleExport = () => {
     if (!filtered.length) return;
-    const csv = "name,email\n" + filtered.map(p => `${p.name},${p.email}`).join("\n");
+    const csv = "name,email\n" + filtered.map((p: any) => `${p.name},${p.email}`).join("\n");
     const blob = new Blob([csv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -207,7 +207,7 @@ export default function Participants() {
                   </td>
                 </tr>
               ) : (
-                filtered.map((p, i) => (
+                filtered.map((p: any, i: number) => (
                   <motion.tr
                     key={p._id}
                     initial={{ opacity: 0 }}
@@ -225,7 +225,7 @@ export default function Participants() {
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
                         <div className="w-8 h-8 rounded-full bg-[#7A0C12]/10 flex items-center justify-center text-xs font-medium text-[#7A0C12]">
-                          {p.name.split(" ").map(n => n[0]).join("")}
+                          {p.name.split(" ").map((n: string) => n[0]).join("")}
                         </div>
                         <span className="text-sm text-white/80">{p.name}</span>
                       </div>
@@ -241,7 +241,7 @@ export default function Participants() {
                         <button
                           onClick={async () => {
                             const newName = prompt("New name:", p.name);
-                            if (newName) {
+                            if (newName && typeof newName === "string") {
                               await updateParticipant({ id: p._id, name: newName });
                               toast.success("Updated");
                             }

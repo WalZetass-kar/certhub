@@ -99,7 +99,7 @@ export default function DashboardHome() {
   });
   const maxValue = Math.max(...monthValues, 1);
 
-  const recentActivity = dashboardStats?.recentCertificates?.map(c => ({
+  const recentActivity = (dashboardStats?.recentCertificates as any[])?.map((c: any) => ({
     action: c.status === "issued" ? "Certificate Issued" : c.status === "verified" ? "Certificate Verified" : "Certificate Created",
     item: `${c.eventName} - ${c.recipientName}`,
     time: c.issueDate,
@@ -272,7 +272,7 @@ export default function DashboardHome() {
                 <p className="text-[10px] text-white/20 mt-1">Click "Seed Demo Data" to populate</p>
               </div>
             ) : (
-              recentActivity.slice(0, 5).map((item, i) => (
+              recentActivity.slice(0, 5).map((item: any, i: number) => (
                 <div key={i} className="flex items-start gap-3">
                   <div className={`w-1.5 h-1.5 rounded-full mt-2 shrink-0 ${
                     item.status === "completed" ? "bg-emerald-500" : item.status === "processing" ? "bg-amber-500 animate-pulse" : "bg-zinc-500"
@@ -343,7 +343,7 @@ export default function DashboardHome() {
                 <p className="text-[10px] text-white/20 mt-1">Issue your first certificate to get started</p>
               </div>
             ) : (
-              certificates.map((cert) => (
+              certificates.map((cert: any) => (
                 <div key={cert._id} className="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-white/[0.02] transition-colors">
                   <div>
                     <p className="text-sm font-medium text-white/80">{cert.recipientName}</p>

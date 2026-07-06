@@ -138,7 +138,7 @@ export default function Templates() {
           variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.04 } } }}
           className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"
         >
-          {filtered.map((template, i) => (
+          {filtered.map((template: any, i: number) => (
             <motion.div
               key={template._id}
               variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } } }}
@@ -208,7 +208,7 @@ export default function Templates() {
                 </tr>
               </thead>
               <tbody>
-                {filtered.map((template, i) => (
+                {filtered.map((template: any, i: number) => (
                   <motion.tr
                     key={template._id}
                     initial={{ opacity: 0 }}
