@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { 
-  Settings as SettingsIcon, User, Building2, Bell,
-  Shield, Palette, Mail, CreditCard, Users,
-  ChevronRight, Loader2, Check, Plus, X,
+  User, Building2, CreditCard, Users,
+  ChevronRight, Plus,
   Edit3, Trash2, LogOut
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -52,46 +51,18 @@ export default function Settings() {
   };
 
   const sections = [
-    {
-      id: "organization",
-      icon: Building2,
-      title: "Organization",
-      description: "Update organization details and branding",
-      color: "text-emerald-400",
-      bg: "bg-emerald-500/10",
-    },
-    {
-      id: "team",
-      icon: Users,
-      title: "Team",
-      description: "Manage team members and permissions",
-      color: "text-[#7A0C12]",
-      bg: "bg-[#7A0C12]/10",
-    },
-    {
-      id: "profile",
-      icon: User,
-      title: "Profile",
-      description: "Manage your personal information",
-      color: "text-blue-400",
-      bg: "bg-blue-500/10",
-    },
-    {
-      id: "billing",
-      icon: CreditCard,
-      title: `Billing · ${org?.plan || "Free"}`,
-      description: "View plan, invoices, and payment methods",
-      color: "text-orange-400",
-      bg: "bg-orange-500/10",
-    },
+    { id: "organization", icon: Building2, title: "Organization", description: "Update organization details and branding" },
+    { id: "team", icon: Users, title: "Team", description: "Manage team members and permissions" },
+    { id: "profile", icon: User, title: "Profile", description: "Manage your personal information" },
+    { id: "billing", icon: CreditCard, title: `Billing · ${org?.plan || "Free"}`, description: "View plan, invoices, and payment methods" },
   ];
 
   return (
     <div className="space-y-8">
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl lg:text-3xl font-bold text-white tracking-tight">Settings</h1>
-        <p className="text-sm text-white/40 mt-1">Manage your account and organization</p>
+        <h1 className="text-2xl lg:text-3xl font-bold text-foreground tracking-tight">Settings</h1>
+        <p className="text-sm text-foreground/40 mt-1">Manage your account and organization</p>
       </div>
 
       {activeSection ? (
@@ -102,15 +73,15 @@ export default function Settings() {
         >
           <button
             onClick={() => setActiveSection(null)}
-            className="flex items-center gap-2 text-xs text-white/40 hover:text-white mb-6 transition-colors"
+            className="flex items-center gap-2 text-xs text-foreground/40 hover:text-foreground mb-6 transition-colors"
           >
             ← Back to settings
           </button>
 
           {activeSection === "organization" && (
             <div className="space-y-6 max-w-2xl">
-              <h2 className="text-lg font-semibold text-white">Organization Settings</h2>
-              <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6 space-y-5">
+              <h2 className="text-lg font-semibold text-foreground">Organization Settings</h2>
+              <div className="rounded-2xl border border-border bg-card p-6 space-y-5">
                 {[
                   { label: "Organization Name", key: "name", value: org?.name || "" },
                   { label: "Slug", key: "slug", value: org?.slug || "" },
@@ -121,15 +92,15 @@ export default function Settings() {
                 ].map((field) => (
                   <div key={field.key} className="flex items-center justify-between py-2">
                     <div>
-                      <label className="text-xs font-medium text-white/60">{field.label}</label>
-                      <p className="text-sm text-white/30 mt-0.5">{field.value || "Not set"}</p>
+                      <label className="text-xs font-medium text-foreground/60">{field.label}</label>
+                      <p className="text-sm text-foreground/30 mt-0.5">{field.value || "Not set"}</p>
                     </div>
                     <button
                       onClick={() => {
                         const newValue = prompt(`${field.label}:`, field.value);
                         if (newValue !== null) handleUpdateOrg(field.key, newValue);
                       }}
-                      className="text-xs text-white/30 hover:text-white p-2 rounded-lg hover:bg-white/[0.04] transition-colors"
+                      className="text-xs text-foreground/30 hover:text-foreground p-2 rounded-lg hover:bg-muted transition-colors"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                     </button>
@@ -142,34 +113,34 @@ export default function Settings() {
           {activeSection === "team" && (
             <div className="space-y-6 max-w-2xl">
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-semibold text-white">Team Members</h2>
-                <Button onClick={handleInvite} className="bg-[#7A0C12] hover:bg-[#7A0C12]/90 text-white rounded-xl h-9 text-xs">
+                <h2 className="text-lg font-semibold text-foreground">Team Members</h2>
+                <Button onClick={handleInvite} className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl h-9 text-xs">
                   <Plus className="w-3.5 h-3.5 mr-1.5" />
                   Invite Member
                 </Button>
               </div>
-              <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] overflow-hidden">
+              <div className="rounded-2xl border border-border bg-card overflow-hidden">
                 {(!teamMembers || teamMembers.length === 0) ? (
                   <div className="text-center py-12">
-                    <Users className="w-8 h-8 text-white/10 mx-auto mb-3" />
-                    <p className="text-sm text-white/30">No team members yet</p>
+                    <Users className="w-8 h-8 text-foreground/10 mx-auto mb-3" />
+                    <p className="text-sm text-foreground/30">No team members yet</p>
                   </div>
                 ) : (
-                  <div className="divide-y divide-white/[0.04]">
+                  <div className="divide-y divide-border/50">
                     {teamMembers.map((member: any) => (
                       <div key={member._id} className="flex items-center justify-between px-6 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-full bg-[#7A0C12]/10 flex items-center justify-center text-xs font-medium text-[#7A0C12]">
+                          <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-xs font-medium text-primary">
                             {member.user?.name?.[0] || member.invitedEmail?.[0] || "?"}
                           </div>
                           <div>
-                            <p className="text-sm font-medium text-white/80">{member.user?.name || member.invitedEmail || "Pending"}</p>
-                            <p className="text-xs text-white/30">{member.role} · {member.status}</p>
+                            <p className="text-sm font-medium text-foreground/80">{member.user?.name || member.invitedEmail || "Pending"}</p>
+                            <p className="text-xs text-foreground/30">{member.role} · {member.status}</p>
                           </div>
                         </div>
                         <button
                           onClick={() => handleRemoveMember(member._id)}
-                          className="p-2 rounded-lg hover:bg-white/[0.04] text-white/30 hover:text-red-400 transition-colors"
+                          className="p-2 rounded-lg hover:bg-muted text-foreground/30 hover:text-red-400 transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -183,8 +154,8 @@ export default function Settings() {
 
           {activeSection === "profile" && (
             <div className="space-y-6 max-w-2xl">
-              <h2 className="text-lg font-semibold text-white">Profile Settings</h2>
-              <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6 space-y-5">
+              <h2 className="text-lg font-semibold text-foreground">Profile Settings</h2>
+              <div className="rounded-2xl border border-border bg-card p-6 space-y-5">
                 {[
                   { label: "Name", value: user?.name || "User" },
                   { label: "Email", value: user?.email || "Not set" },
@@ -192,8 +163,8 @@ export default function Settings() {
                 ].map((field) => (
                   <div key={field.label} className="flex items-center justify-between py-2">
                     <div>
-                      <label className="text-xs font-medium text-white/60">{field.label}</label>
-                      <p className="text-sm text-white/70 mt-0.5">{field.value}</p>
+                      <label className="text-xs font-medium text-foreground/60">{field.label}</label>
+                      <p className="text-sm text-foreground/70 mt-0.5">{field.value}</p>
                     </div>
                   </div>
                 ))}
@@ -202,7 +173,7 @@ export default function Settings() {
                 <Button
                   onClick={handleSignOut}
                   variant="outline"
-                  className="border-red-500/20 text-red-400 hover:bg-red-500/10 rounded-xl h-10 text-sm"
+                  className="border-destructive/20 text-destructive hover:bg-destructive/10 rounded-xl h-10 text-sm"
                 >
                   <LogOut className="w-4 h-4 mr-2" />
                   Sign Out
@@ -213,19 +184,19 @@ export default function Settings() {
 
           {activeSection === "billing" && (
             <div className="space-y-6 max-w-2xl">
-              <h2 className="text-lg font-semibold text-white">Billing & Plan</h2>
-              <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6">
+              <h2 className="text-lg font-semibold text-foreground">Billing & Plan</h2>
+              <div className="rounded-2xl border border-border bg-card p-6">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <p className="text-sm font-medium text-white/80">Current Plan</p>
-                    <p className="text-xs text-white/40 mt-0.5">{org?.plan || "Free"} plan</p>
+                    <p className="text-sm font-medium text-foreground/80">Current Plan</p>
+                    <p className="text-xs text-foreground/40 mt-0.5">{org?.plan || "Free"} plan</p>
                   </div>
-                  <span className="text-[10px] px-2.5 py-1 rounded-full bg-[#7A0C12]/10 text-[#7A0C12] font-medium capitalize">
+                  <span className="text-[10px] px-2.5 py-1 rounded-full bg-primary/10 text-primary font-medium capitalize">
                     {org?.plan || "free"}
                   </span>
                 </div>
                 <Button
-                  className="bg-[#7A0C12] hover:bg-[#7A0C12]/90 text-white rounded-xl h-9 text-xs"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl h-9 text-xs"
                   onClick={() => navigate("/#pricing")}
                 >
                   Upgrade Plan
@@ -247,18 +218,18 @@ export default function Settings() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: i * 0.04 }}
                   onClick={() => setActiveSection(section.id)}
-                  className="group flex items-start gap-4 p-5 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-200 text-left"
+                  className="group flex items-start gap-4 p-5 rounded-2xl border border-border bg-card hover:bg-muted transition-all duration-200 text-left"
                 >
-                  <div className={`w-10 h-10 rounded-xl ${section.bg} flex items-center justify-center ${section.color} shrink-0`}>
+                  <div className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center text-foreground/60 shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-sm font-semibold text-white group-hover:text-[#7A0C12] transition-colors">
+                    <h3 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
                       {section.title}
                     </h3>
-                    <p className="text-xs text-white/40 mt-0.5">{section.description}</p>
+                    <p className="text-xs text-foreground/40 mt-0.5">{section.description}</p>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-white/20 group-hover:text-white/50 transition-colors shrink-0 mt-1" />
+                  <ChevronRight className="w-4 h-4 text-foreground/20 group-hover:text-foreground/50 transition-colors shrink-0 mt-1" />
                 </motion.button>
               );
             })}
@@ -269,15 +240,15 @@ export default function Settings() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.4 }}
-            className="rounded-2xl border border-red-500/20 bg-red-500/[0.02] p-6 lg:p-8"
+            className="rounded-2xl border border-destructive/20 bg-destructive/[0.02] p-6 lg:p-8"
           >
-            <h3 className="text-base font-semibold text-red-400 mb-2">Danger Zone</h3>
-            <p className="text-sm text-white/40 mb-4">Irreversible actions that cannot be undone.</p>
+            <h3 className="text-base font-semibold text-destructive mb-2">Danger Zone</h3>
+            <p className="text-sm text-foreground/40 mb-4">Irreversible actions that cannot be undone.</p>
             <div className="flex flex-wrap gap-3">
-              <Button variant="outline" className="border-red-500/30 text-red-400 hover:bg-red-500/10 rounded-xl h-10 text-sm">
+              <Button variant="outline" className="border-destructive/30 text-destructive hover:bg-destructive/10 rounded-xl h-10 text-sm">
                 Delete Organization
               </Button>
-              <Button variant="outline" className="border-red-500/30 text-red-400 hover:bg-red-500/10 rounded-xl h-10 text-sm">
+              <Button variant="outline" className="border-destructive/30 text-destructive hover:bg-destructive/10 rounded-xl h-10 text-sm">
                 Export All Data
               </Button>
             </div>

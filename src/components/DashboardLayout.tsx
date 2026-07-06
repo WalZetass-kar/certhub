@@ -48,7 +48,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   };
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] flex">
+    <div className="min-h-screen bg-background flex">
       {/* Mobile Overlay */}
       <AnimatePresence>
         {isSidebarOpen && isMobile && (
@@ -66,22 +66,22 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <aside className={`
         fixed lg:sticky top-0 left-0 z-50 h-screen
         w-64 lg:w-56 xl:w-64
-        bg-[#0A0A0A] border-r border-white/[0.06]
+        bg-background border-r border-border
         flex flex-col
         transition-transform duration-300
         ${isSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
       `}>
         {/* Logo */}
-        <div className="h-16 lg:h-20 flex items-center px-5 border-b border-white/[0.06]">
+        <div className="h-16 lg:h-20 flex items-center px-5 border-b border-border">
           <button
             onClick={() => navigate("/dashboard")}
             className="flex items-center gap-2.5"
           >
-            <div className="w-7 h-7 rounded-lg bg-[#7A0C12] flex items-center justify-center">
-              <span className="text-white font-bold text-[10px]">C</span>
+            <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center">
+              <span className="text-primary-foreground font-bold text-[10px]">C</span>
             </div>
-            <span className="text-base font-semibold tracking-tight text-white">
-              Cert<span className="text-[#7A0C12]">Hub</span>
+            <span className="text-base font-semibold tracking-tight text-foreground">
+              Cert<span className="text-primary">Hub</span>
             </span>
           </button>
         </div>
@@ -96,8 +96,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 onClick={() => navigate(link.href)}
                 className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
                   isActive(link.href)
-                    ? "bg-white/[0.06] text-white"
-                    : "text-white/40 hover:text-white hover:bg-white/[0.03]"
+                    ? "bg-muted text-foreground"
+                    : "text-foreground/40 hover:text-foreground hover:bg-muted/50"
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -108,23 +108,23 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </nav>
 
         {/* User section */}
-        <div className="p-3 border-t border-white/[0.06]">
+        <div className="p-3 border-t border-border">
           <div className="flex items-center gap-3 px-3.5 py-2.5">
-            <div className="w-8 h-8 rounded-full bg-white/[0.08] flex items-center justify-center text-xs font-medium text-white/60">
+            <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-xs font-medium text-foreground/60">
               {user?.name?.[0]?.toUpperCase() || "U"}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-white truncate">
+              <p className="text-sm font-medium text-foreground truncate">
                 {user?.name || "User"}
               </p>
-              <p className="text-xs text-white/30 truncate">
+              <p className="text-xs text-foreground/30 truncate">
                 {user?.email || ""}
               </p>
             </div>
           </div>
           <button
             onClick={handleSignOut}
-            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-white/40 hover:text-white hover:bg-white/[0.04] transition-all duration-200 mt-1"
+            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-foreground/40 hover:text-foreground hover:bg-muted transition-all duration-200 mt-1"
           >
             <LogOut className="w-4 h-4" />
             Sign Out
@@ -135,36 +135,36 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Topbar */}
-        <header className="h-16 lg:h-20 border-b border-white/[0.06] flex items-center justify-between px-4 lg:px-8 bg-[#0A0A0A] sticky top-0 z-30">
+        <header className="h-16 lg:h-20 border-b border-border flex items-center justify-between px-4 lg:px-8 bg-background sticky top-0 z-30">
           <div className="flex items-center gap-4">
             <button
               onClick={() => setIsSidebarOpen(true)}
-              className="lg:hidden p-2 text-white/50 hover:text-white"
+              className="lg:hidden p-2 text-foreground/50 hover:text-foreground"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/[0.06]">
-              <Search className="w-3.5 h-3.5 text-white/30" />
+            <div className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-muted border border-border">
+              <Search className="w-3.5 h-3.5 text-foreground/30" />
               <input
                 type="text"
                 placeholder="Search..."
-                className="bg-transparent border-none outline-none text-sm text-white/70 placeholder:text-white/30 w-40 lg:w-56"
+                className="bg-transparent border-none outline-none text-sm text-foreground/70 placeholder:text-foreground/30 w-40 lg:w-56"
               />
-              <span className="text-[10px] text-white/20 bg-white/[0.04] px-1.5 py-0.5 rounded">⌘K</span>
+              <span className="text-[10px] text-foreground/20 bg-muted px-1.5 py-0.5 rounded">⌘K</span>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <button className="relative p-2 rounded-xl hover:bg-white/[0.04] transition-colors">
-              <Bell className="w-4 h-4 text-white/50" />
-              <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#7A0C12]" />
+            <button className="relative p-2 rounded-xl hover:bg-muted transition-colors">
+              <Bell className="w-4 h-4 text-foreground/50" />
+              <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-primary" />
             </button>
-            <button className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-white/[0.04] transition-colors">
-              <div className="w-7 h-7 rounded-full bg-white/[0.08] flex items-center justify-center text-xs font-medium text-white/50">
+            <button className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-muted transition-colors">
+              <div className="w-7 h-7 rounded-full bg-muted flex items-center justify-center text-xs font-medium text-foreground/50">
                 {user?.name?.[0]?.toUpperCase() || "U"}
               </div>
-              <ChevronDown className="w-3.5 h-3.5 text-white/30 hidden lg:block" />
+              <ChevronDown className="w-3.5 h-3.5 text-foreground/30 hidden lg:block" />
             </button>
           </div>
         </header>

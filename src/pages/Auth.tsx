@@ -81,23 +81,23 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
   };
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col">
       {/* Background effects */}
       <div className="fixed inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black,transparent)] pointer-events-none" />
-      <div className="fixed top-1/4 left-1/2 -translate-x-1/2 w-[400px] h-[400px] rounded-full bg-[#7A0C12]/5 blur-[120px] pointer-events-none" />
+      <div className="fixed top-1/4 left-1/2 -translate-x-1/2 w-[400px] h-[400px] rounded-full bg-primary/5 blur-[120px] pointer-events-none" />
 
       {/* Nav */}
-      <div className="relative z-10 border-b border-white/[0.06]">
+      <div className="relative z-10 border-b border-border">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12 h-16 flex items-center">
           <button
             onClick={() => navigate("/")}
             className="flex items-center gap-2.5"
           >
-            <div className="w-7 h-7 rounded-lg bg-[#7A0C12] flex items-center justify-center">
-              <span className="text-white font-bold text-[10px]">C</span>
+            <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center">
+              <span className="text-primary-foreground font-bold text-[10px]">C</span>
             </div>
-            <span className="text-base font-semibold tracking-tight text-white">
-              Cert<span className="text-[#7A0C12]">Hub</span>
+            <span className="text-base font-semibold tracking-tight text-foreground">
+              Cert<span className="text-primary">Hub</span>
             </span>
           </button>
         </div>
@@ -111,13 +111,14 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="w-full max-w-sm"
         >
-          <div className="text-center mb-10">                <div className="w-14 h-14 rounded-2xl bg-white/[0.04] flex items-center justify-center mx-auto mb-5">
-              <Award className="w-6 h-6 text-white/60" />
+          <div className="text-center mb-10">
+            <div className="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center mx-auto mb-5">
+              <Award className="w-6 h-6 text-foreground/60" />
             </div>
-            <h1 className="text-2xl font-bold text-white tracking-tight mb-1">
+            <h1 className="text-2xl font-bold text-foreground tracking-tight mb-1">
               Welcome to CertHub
             </h1>
-            <p className="text-sm text-white/50">
+            <p className="text-sm text-foreground/50">
               Sign in to manage your certificates
             </p>
           </div>
@@ -127,29 +128,29 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-8"
+              className="rounded-2xl border border-border bg-card p-8"
             >
               <form onSubmit={handleEmailSubmit} className="space-y-5">
                 <div className="space-y-2">
-                  <label className="text-xs font-medium text-white/50">Email address</label>
+                  <label className="text-xs font-medium text-foreground/50">Email address</label>
                   <div className="relative">
-                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground/30" />
                     <Input
                       name="email"
                       placeholder="name@example.com"
                       type="email"
-                      className="h-11 pl-10 bg-white/[0.04] border-white/[0.06] text-white/70 placeholder:text-white/30 rounded-xl"
+                      className="h-11 pl-10 bg-muted border-border text-foreground/70 placeholder:text-foreground/30 rounded-xl"
                       disabled={isLoading}
                       required
                     />
                   </div>
                 </div>
                 {error && (
-                  <p className="text-xs text-red-400 bg-red-500/10 px-3 py-2 rounded-lg">{error}</p>
+                  <p className="text-xs text-destructive bg-destructive/10 px-3 py-2 rounded-lg">{error}</p>
                 )}
                 <Button
                   type="submit"
-                  className="w-full h-11 bg-[#7A0C12] hover:bg-[#7A0C12]/90 text-white rounded-xl font-medium"
+                  className="w-full h-11 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-medium"
                   disabled={isLoading}
                 >
                   {isLoading ? (
@@ -165,17 +166,17 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
 
               <div className="relative my-6">
                 <div className="absolute inset-0 flex items-center">
-                  <span className="w-full border-t border-white/[0.06]" />
+                  <span className="w-full border-t border-border" />
                 </div>
                 <div className="relative flex justify-center">
-                  <span className="bg-[#0A0A0A] px-3 text-xs text-white/20">or</span>
+                  <span className="bg-background px-3 text-xs text-foreground/20">or</span>
                 </div>
               </div>
 
               <Button
                 type="button"
                 variant="outline"
-                className="w-full h-11 border-white/[0.12] text-white/60 hover:text-white hover:bg-white/[0.06] rounded-xl font-medium"
+                className="w-full h-11 border-border text-foreground/60 hover:text-foreground hover:bg-muted rounded-xl font-medium"
                 onClick={handleGuestLogin}
                 disabled={isLoading}
               >
@@ -188,15 +189,15 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-8"
+              className="rounded-2xl border border-border bg-card p-8"
             >
               <div className="text-center mb-6">
                 <div className="w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center mx-auto mb-3">
                   <Mail className="w-5 h-5 text-emerald-400" />
                 </div>
-                <h2 className="text-lg font-semibold text-white mb-1">Check your email</h2>
-                <p className="text-xs text-white/50">
-                  We've sent a code to <span className="text-white/70">{step.email}</span>
+                <h2 className="text-lg font-semibold text-foreground mb-1">Check your email</h2>
+                <p className="text-xs text-foreground/50">
+                  We've sent a code to <span className="text-foreground/70">{step.email}</span>
                 </p>
               </div>
 
@@ -216,7 +217,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                         <InputOTPSlot
                           key={index}
                           index={index}
-                          className="w-10 h-12 bg-white/[0.04] border-white/[0.06] text-white text-base first:rounded-l-xl last:rounded-r-xl"
+                          className="w-10 h-12 bg-muted border-border text-foreground text-base first:rounded-l-xl last:rounded-r-xl"
                         />
                       ))}
                     </InputOTPGroup>
@@ -224,12 +225,12 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                 </div>
 
                 {error && (
-                  <p className="text-xs text-red-400 bg-red-500/10 px-3 py-2 rounded-lg text-center">{error}</p>
+                  <p className="text-xs text-destructive bg-destructive/10 px-3 py-2 rounded-lg text-center">{error}</p>
                 )}
 
                 <Button
                   type="submit"
-                  className="w-full h-11 bg-[#7A0C12] hover:bg-[#7A0C12]/90 text-white rounded-xl font-medium"
+                  className="w-full h-11 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-medium"
                   disabled={isLoading || otp.length !== 6}
                 >
                   {isLoading ? (
@@ -246,12 +247,12 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                 </Button>
 
                 <div className="text-center">
-                  <p className="text-xs text-white/40">
+                  <p className="text-xs text-foreground/40">
                     Didn't receive a code?{" "}
                     <button
                       type="button"
                       onClick={() => setStep("signIn")}
-                      className="text-[#7A0C12] hover:text-[#7A0C12]/80 font-medium transition-colors"
+                      className="text-primary hover:text-primary/80 font-medium transition-colors"
                     >
                       Try again
                     </button>
@@ -263,10 +264,10 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
         </motion.div>
       </div>
 
-      <div className="relative z-10 border-t border-white/[0.06] py-6">
+      <div className="relative z-10 border-t border-border py-6">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12 flex items-center justify-between">
-          <p className="text-xs text-white/30">Powered by CertHub</p>
-          <p className="text-xs text-white/20">Secure certificate platform</p>
+          <p className="text-xs text-foreground/30">Powered by CertHub</p>
+          <p className="text-xs text-foreground/20">Secure certificate platform</p>
         </div>
       </div>
     </div>

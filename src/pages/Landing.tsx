@@ -78,14 +78,14 @@ function AnimatedCounter({ end, suffix = "", duration = 2 }: { end: number; suff
 function FAQItem({ question, answer }: { question: string; answer: string }) {
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <div className="border-b border-white/[0.06] last:border-0">
+    <div className="border-b border-border last:border-0">
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full flex items-center justify-between py-6 text-left group"
       >
-        <span className="text-base lg:text-lg font-medium text-white/90 pr-4">{question}</span>
-        <Minus className={`w-4 h-4 text-white/40 shrink-0 transition-transform duration-300 ${isOpen ? "rotate-0" : "rotate-90 opacity-0 hidden"}`} />
-        <Plus className={`w-4 h-4 text-white/40 shrink-0 transition-transform duration-300 ${isOpen ? "hidden" : "block"}`} />
+        <span className="text-base lg:text-lg font-medium text-foreground/90 pr-4">{question}</span>
+        <Minus className={`w-4 h-4 text-foreground/40 shrink-0 transition-transform duration-300 ${isOpen ? "rotate-0" : "rotate-90 opacity-0 hidden"}`} />
+        <Plus className={`w-4 h-4 text-foreground/40 shrink-0 transition-transform duration-300 ${isOpen ? "hidden" : "block"}`} />
       </button>
       <AnimatePresence>
         {isOpen && (
@@ -96,7 +96,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
             transition={{ duration: 0.3, ease }}
             className="overflow-hidden"
           >
-            <p className="pb-6 text-white/50 text-sm leading-relaxed max-w-2xl">{answer}</p>
+            <p className="pb-6 text-foreground/50 text-sm leading-relaxed max-w-2xl">{answer}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -127,31 +127,31 @@ function PricingCard({
       variants={fadeInUp}
       className={`relative rounded-2xl p-8 lg:p-10 border ${
         highlighted
-          ? "border-[#7A0C12] bg-[#7A0C12]/5"
-          : "border-white/[0.06] bg-white/[0.02]"
+          ? "border-primary bg-primary/5"
+          : "border-border bg-card"
       }`}
     >
       {highlighted && (
         <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-white bg-[#7A0C12] px-4 py-1.5 rounded-full">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-primary-foreground bg-primary px-4 py-1.5 rounded-full">
             Most Popular
           </span>
         </div>
       )}
       <div className="mb-6">
-        <h3 className="text-lg font-semibold text-white mb-1">{name}</h3>
-        <p className="text-sm text-white/40">{description}</p>
+        <h3 className="text-lg font-semibold text-foreground mb-1">{name}</h3>
+        <p className="text-sm text-foreground/40">{description}</p>
       </div>
       <div className="mb-8">
-        <span className="text-4xl lg:text-5xl font-bold text-white">{price}</span>
-        {price !== "Custom" && <span className="text-white/40 text-sm ml-1">/month</span>}
+        <span className="text-4xl lg:text-5xl font-bold text-foreground">{price}</span>
+        {price !== "Custom" && <span className="text-foreground/40 text-sm ml-1">/month</span>}
       </div>
       <Button
         onClick={() => navigate("/auth")}
         className={`w-full rounded-xl h-11 text-sm font-medium mb-8 ${
           highlighted
-            ? "bg-[#7A0C12] hover:bg-[#7A0C12]/90 text-white"
-            : "border-white/[0.12] text-white/80 hover:text-white hover:bg-white/[0.06]"
+            ? "bg-primary hover:bg-primary/90 text-primary-foreground"
+            : "border-border text-foreground/80 hover:text-foreground hover:bg-muted"
         }`}
         variant={highlighted ? "default" : "outline"}
       >
@@ -159,8 +159,8 @@ function PricingCard({
       </Button>
       <ul className="space-y-3.5">
         {features.map((feature, i) => (
-          <li key={i} className="flex items-start gap-3 text-sm text-white/60">
-            <Check className="w-4 h-4 text-[#7A0C12] shrink-0 mt-0.5" />
+          <li key={i} className="flex items-start gap-3 text-sm text-foreground/60">
+            <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
             {feature}
           </li>
         ))}
@@ -186,13 +186,13 @@ function FeatureCard({
     <motion.div
       variants={fadeInUp}
       custom={index}
-      className="group relative p-8 lg:p-10 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-300"
+      className="group relative p-8 lg:p-10 rounded-2xl border border-border bg-card hover:bg-muted transition-all duration-300"
     >
-      <div className="w-10 h-10 rounded-xl bg-[#7A0C12]/10 flex items-center justify-center mb-6 group-hover:bg-[#7A0C12]/20 transition-colors duration-300">
-        <Icon className="w-5 h-5 text-[#7A0C12]" />
+      <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors duration-300">
+        <Icon className="w-5 h-5 text-primary" />
       </div>
-      <h3 className="text-base lg:text-lg font-semibold text-white mb-3">{title}</h3>
-      <p className="text-sm text-white/50 leading-relaxed">{description}</p>
+      <h3 className="text-base lg:text-lg font-semibold text-foreground mb-3">{title}</h3>
+      <p className="text-sm text-foreground/50 leading-relaxed">{description}</p>
     </motion.div>
   );
 }
@@ -203,11 +203,11 @@ function StepCard({ number, title, description }: { number: string; title: strin
   return (
     <motion.div variants={fadeInUp} className="relative pl-16 lg:pl-20">
       <div className="absolute left-0 top-0">
-        <span className="text-2xl lg:text-3xl font-bold text-[#7A0C12]">{number}</span>
-        <div className="w-px h-full bg-white/[0.06] mt-4" />
+        <span className="text-2xl lg:text-3xl font-bold text-primary">{number}</span>
+        <div className="w-px h-full bg-border mt-4" />
       </div>
-      <h3 className="text-lg lg:text-xl font-semibold text-white mb-2">{title}</h3>
-      <p className="text-sm text-white/50 leading-relaxed max-w-sm">{description}</p>
+      <h3 className="text-lg lg:text-xl font-semibold text-foreground mb-2">{title}</h3>
+      <p className="text-sm text-foreground/50 leading-relaxed max-w-sm">{description}</p>
     </motion.div>
   );
 }
@@ -223,13 +223,13 @@ function SectionHeading({ label, title, description }: { label: string; title: s
       transition={{ duration: 0.5, ease }}
       className="max-w-xl mb-16 lg:mb-20"
     >
-      <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7A0C12] mb-4 block">
+      <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary mb-4 block">
         {label}
       </span>
-      <h2 className="text-3xl lg:text-4xl font-bold text-white tracking-tight mb-4">
+      <h2 className="text-3xl lg:text-4xl font-bold text-foreground tracking-tight mb-4">
         {title}
       </h2>
-      <p className="text-sm lg:text-base text-white/50 leading-relaxed">
+      <p className="text-sm lg:text-base text-foreground/50 leading-relaxed">
         {description}
       </p>
     </motion.div>
@@ -240,24 +240,24 @@ function SectionHeading({ label, title, description }: { label: string; title: s
 
 function Footer() {
   return (
-    <footer className="border-t border-white/[0.06]">
+    <footer className="border-t border-border">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-24 py-16 lg:py-20">
         <div className="grid grid-cols-12 gap-8 lg:gap-12">
           <div className="col-span-12 lg:col-span-4">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-7 h-7 rounded-lg bg-[#7A0C12] flex items-center justify-center">
-                <span className="text-white font-bold text-xs">C</span>
+              <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center">
+                <span className="text-primary-foreground font-bold text-xs">C</span>
               </div>
-              <span className="text-lg font-semibold text-white">
-                Cert<span className="text-[#7A0C12]">Hub</span>
+              <span className="text-lg font-semibold text-foreground">
+                Cert<span className="text-primary">Hub</span>
               </span>
             </div>
-            <p className="text-sm text-white/40 leading-relaxed max-w-xs">
+            <p className="text-sm text-foreground/40 leading-relaxed max-w-xs">
               The professional platform for creating, managing, and verifying digital certificates at scale.
             </p>
             <div className="flex items-center gap-4 mt-8">
               {[Twitter, Github, Linkedin].map((Icon, i) => (
-                <button key={i} className="w-8 h-8 rounded-lg border border-white/[0.06] flex items-center justify-center text-white/30 hover:text-white hover:border-white/[0.12] transition-all duration-200">
+                <button key={i} className="w-8 h-8 rounded-lg border border-border flex items-center justify-center text-foreground/30 hover:text-foreground hover:border-border transition-all duration-200">
                   <Icon className="w-4 h-4" />
                 </button>
               ))}
@@ -269,13 +269,13 @@ function Footer() {
             { title: "Company", links: ["About", "Careers", "Privacy", "Terms"] },
           ].map((col) => (
             <div key={col.title} className="col-span-6 lg:col-span-2 lg:col-start-6">
-              <h4 className="text-xs font-semibold uppercase tracking-[0.1em] text-white/60 mb-6">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.1em] text-foreground/60 mb-6">
                 {col.title}
               </h4>
               <ul className="space-y-3">
                 {col.links.map((link) => (
                   <li key={link}>
-                    <a href="#" className="text-sm text-white/40 hover:text-white transition-colors duration-200">
+                    <a href="#" className="text-sm text-foreground/40 hover:text-foreground transition-colors duration-200">
                       {link}
                     </a>
                   </li>
@@ -284,11 +284,11 @@ function Footer() {
             </div>
           ))}
         </div>
-        <div className="mt-16 pt-8 border-t border-white/[0.06] flex flex-col lg:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-white/30">
+        <div className="mt-16 pt-8 border-t border-border flex flex-col lg:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-foreground/30">
             © 2026 CertHub. All rights reserved.
           </p>
-          <p className="text-xs text-white/20">
+          <p className="text-xs text-foreground/20">
             Built for modern certificate management.
           </p>
         </div>
@@ -301,16 +301,16 @@ function Footer() {
 
 function DashboardMockup() {
   return (
-    <div className="relative w-full rounded-2xl border border-white/[0.06] bg-[#0A0A0A] overflow-hidden shadow-2xl shadow-black/40">
+    <div className="relative w-full rounded-2xl border border-border bg-background overflow-hidden shadow-2xl shadow-black/20">
       {/* Top bar */}
-      <div className="flex items-center gap-2 px-4 h-10 border-b border-white/[0.06]">
+      <div className="flex items-center gap-2 px-4 h-10 border-b border-border">
         <div className="flex gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
-          <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
-          <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
+          <div className="w-2.5 h-2.5 rounded-full bg-foreground/10" />
+          <div className="w-2.5 h-2.5 rounded-full bg-foreground/10" />
+          <div className="w-2.5 h-2.5 rounded-full bg-foreground/10" />
         </div>
         <div className="flex-1 flex justify-center">
-          <div className="w-32 h-5 rounded-md bg-white/[0.04]" />
+          <div className="w-32 h-5 rounded-md bg-muted" />
         </div>
       </div>
       {/* Dashboard content */}
@@ -322,19 +322,19 @@ function DashboardMockup() {
             { label: "Templates", value: "24" },
             { label: "Verified", value: "99.8%" },
           ].map((stat) => (
-            <div key={stat.label} className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
-              <div className="text-[10px] text-white/40 mb-1.5">{stat.label}</div>
-              <div className="text-lg font-semibold text-white">{stat.value}</div>
+            <div key={stat.label} className="rounded-xl border border-border bg-card p-4">
+              <div className="text-[10px] text-foreground/40 mb-1.5">{stat.label}</div>
+              <div className="text-lg font-semibold text-foreground">{stat.value}</div>
             </div>
           ))}
         </div>
         {/* Chart area */}
-        <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
+        <div className="rounded-xl border border-border bg-card p-4">
           <div className="flex items-center justify-between mb-4">
-            <div className="text-xs text-white/60 font-medium">Issued This Month</div>
+            <div className="text-xs text-foreground/60 font-medium">Issued This Month</div>
             <div className="flex gap-1">
-              <div className="w-1.5 h-1.5 rounded-full bg-[#7A0C12]" />
-              <span className="text-[10px] text-white/40">+12.5%</span>
+              <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+              <span className="text-[10px] text-foreground/40">+12.5%</span>
             </div>
           </div>
           {/* Mini chart bars */}
@@ -342,7 +342,7 @@ function DashboardMockup() {
             {[35, 45, 30, 55, 40, 65, 50, 70, 60, 80, 75, 90].map((h, i) => (
               <div
                 key={i}
-                className="flex-1 rounded-t-sm bg-gradient-to-t from-[#7A0C12]/60 to-[#7A0C12]/20"
+                className="flex-1 rounded-t-sm bg-gradient-to-t from-primary/60 to-primary/20"
                 style={{ height: `${h}%` }}
               />
             ))}
@@ -355,10 +355,10 @@ function DashboardMockup() {
             { name: "Training Cert", status: "Pending", time: "15m ago" },
             { name: "Seminar Cert", status: "Verified", time: "1h ago" },
           ].map((item) => (
-            <div key={item.name} className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-white/[0.02]">
+            <div key={item.name} className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-muted">
               <div className="flex items-center gap-2.5">
-                <div className="w-1.5 h-1.5 rounded-full bg-white/20" />
-                <span className="text-xs text-white/70">{item.name}</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-foreground/20" />
+                <span className="text-xs text-foreground/70">{item.name}</span>
               </div>
               <div className="flex items-center gap-3">
                 <span className={`text-[10px] px-2 py-0.5 rounded-full ${
@@ -368,7 +368,7 @@ function DashboardMockup() {
                 }`}>
                   {item.status}
                 </span>
-                <span className="text-[10px] text-white/30">{item.time}</span>
+                <span className="text-[10px] text-foreground/30">{item.time}</span>
               </div>
             </div>
           ))}
@@ -384,22 +384,22 @@ function CertificateCard() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay: 0.5, ease }}
-      className="absolute -bottom-8 -right-4 lg:-bottom-12 lg:-right-8 w-44 lg:w-56 rounded-xl border border-white/[0.08] bg-[#151515] p-4 shadow-xl shadow-black/30"
+      className="absolute -bottom-8 -right-4 lg:-bottom-12 lg:-right-8 w-44 lg:w-56 rounded-xl border border-border bg-card p-4 shadow-xl shadow-black/20"
     >
       <div className="flex items-center gap-2 mb-3">
-        <Award className="w-3.5 h-3.5 text-[#7A0C12]" />
-        <span className="text-[10px] font-medium text-white/70">Certificate</span>
+        <Award className="w-3.5 h-3.5 text-primary" />
+        <span className="text-[10px] font-medium text-foreground/70">Certificate</span>
       </div>
-      <div className="w-full aspect-[1.4/1] rounded-lg bg-white/[0.04] mb-3 flex items-center justify-center border border-white/[0.04]">
-        <Award className="w-6 h-6 text-white/20" />
+      <div className="w-full aspect-[1.4/1] rounded-lg bg-muted mb-3 flex items-center justify-center border border-border/50">
+        <Award className="w-6 h-6 text-foreground/20" />
       </div>
       <div className="space-y-1.5">
-        <div className="h-2 rounded bg-white/[0.08] w-3/4" />
-        <div className="h-2 rounded bg-white/[0.04] w-1/2" />
+        <div className="h-2 rounded bg-muted w-3/4" />
+        <div className="h-2 rounded bg-muted/50 w-1/2" />
       </div>
       <div className="mt-3 flex items-center gap-2">
-        <QrCode className="w-5 h-5 text-white/20" />
-        <span className="text-[8px] text-white/30">CID-8A3F • Valid</span>
+        <QrCode className="w-5 h-5 text-foreground/20" />
+        <span className="text-[8px] text-foreground/30">CID-8A3F • Valid</span>
       </div>
     </motion.div>
   );
@@ -412,9 +412,9 @@ function TemplatesShowcase() {
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
       {[
         { label: "Professional", color: "from-zinc-800 to-zinc-900", icon: FileText },
-        { label: "Academic", color: "from-[#7A0C12]/20 to-[#7A0C12]/5", icon: Award },
+        { label: "Academic", color: "from-primary/20 to-primary/5", icon: Award },
         { label: "Modern", color: "from-zinc-800 to-zinc-900", icon: Layout },
-        { label: "Event", color: "from-[#7A0C12]/20 to-[#7A0C12]/5", icon: Sparkles },
+        { label: "Event", color: "from-primary/20 to-primary/5", icon: Sparkles },
       ].map((t, i) => {
         const Icon = t.icon;
         return (
@@ -422,16 +422,16 @@ function TemplatesShowcase() {
             key={t.label}
             variants={fadeInUp}
             custom={i}
-            className="group relative aspect-[1.3/1] rounded-xl border border-white/[0.06] bg-gradient-to-br overflow-hidden cursor-pointer"
+            className="group relative aspect-[1.3/1] rounded-xl border border-border bg-gradient-to-br overflow-hidden cursor-pointer"
           >
             <div className={`absolute inset-0 bg-gradient-to-br ${t.color} opacity-60`} />
             <div className="relative z-10 p-4 flex flex-col h-full">
-              <Icon className="w-5 h-5 text-white/30 group-hover:text-white/60 transition-colors" />
+              <Icon className="w-5 h-5 text-foreground/30 group-hover:text-foreground/60 transition-colors" />
               <div className="mt-auto">
-                <span className="text-xs font-medium text-white/70">{t.label}</span>
+                <span className="text-xs font-medium text-foreground/70">{t.label}</span>
                 <div className="flex items-center gap-1 mt-1">
-                  <div className="w-1 h-1 rounded-full bg-[#7A0C12]" />
-                  <span className="text-[9px] text-white/30">Certificate</span>
+                  <div className="w-1 h-1 rounded-full bg-primary" />
+                  <span className="text-[9px] text-foreground/30">Certificate</span>
                 </div>
               </div>
             </div>
@@ -460,12 +460,12 @@ function Hero() {
       className="relative min-h-screen flex items-center overflow-hidden"
       style={{ opacity }}
     >
-      {/* Background grid */}
+      {/* Background grid - subtle pattern */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black,transparent)]" />
 
       {/* Ambient glow */}
-      <div className="absolute top-1/4 -right-32 w-[400px] h-[400px] rounded-full bg-[#7A0C12]/5 blur-[120px]" />
-      <div className="absolute -bottom-32 -left-32 w-[400px] h-[400px] rounded-full bg-[#7A0C12]/3 blur-[120px]" />
+      <div className="absolute top-1/4 -right-32 w-[400px] h-[400px] rounded-full bg-primary/5 blur-[120px]" />
+      <div className="absolute -bottom-32 -left-32 w-[400px] h-[400px] rounded-full bg-primary/3 blur-[120px]" />
 
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-24 pt-24 lg:pt-32 pb-20">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -477,20 +477,20 @@ function Hero() {
             className="lg:col-span-6"
             style={{ y }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/[0.06] bg-white/[0.02] mb-8">
-              <Sparkles className="w-3.5 h-3.5 text-[#7A0C12]" />
-              <span className="text-xs text-white/50">AI-Powered Certificate Platform</span>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border bg-card mb-8">
+              <Sparkles className="w-3.5 h-3.5 text-primary" />
+              <span className="text-xs text-foreground/50">AI-Powered Certificate Platform</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white tracking-tight leading-[1.05] mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-foreground tracking-tight leading-[1.05] mb-6">
               Create & Verify
               <br />
-              <span className="text-[#7A0C12]">Digital Certificates</span>
+              <span className="text-primary">Digital Certificates</span>
               <br />
               at Scale
             </h1>
 
-            <p className="text-base lg:text-lg text-white/50 leading-relaxed max-w-lg mb-10">
+            <p className="text-base lg:text-lg text-foreground/50 leading-relaxed max-w-lg mb-10">
               The all-in-one platform for issuing, managing, and verifying digital certificates. 
               Generate hundreds of personalized certificates in minutes, not hours.
             </p>
@@ -498,7 +498,7 @@ function Hero() {
             <div className="flex flex-wrap items-center gap-4">
               <Button
                 onClick={() => navigate("/auth")}
-                className="bg-[#7A0C12] hover:bg-[#7A0C12]/90 text-white rounded-xl px-7 lg:px-8 h-12 lg:h-14 text-sm lg:text-base font-medium transition-all duration-200 shadow-lg shadow-[#7A0C12]/20"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl px-7 lg:px-8 h-12 lg:h-14 text-sm lg:text-base font-medium transition-all duration-200 shadow-lg shadow-primary/20"
               >
                 Start Free Trial
                 <ArrowRight className="ml-2 w-4 h-4" />
@@ -506,7 +506,7 @@ function Hero() {
               <Button
                 onClick={() => navigate("/auth")}
                 variant="outline"
-                className="border-white/[0.12] text-white/70 hover:text-white hover:bg-white/[0.06] rounded-xl px-7 lg:px-8 h-12 lg:h-14 text-sm lg:text-base font-medium"
+                className="border-border text-foreground/70 hover:text-foreground hover:bg-muted rounded-xl px-7 lg:px-8 h-12 lg:h-14 text-sm lg:text-base font-medium"
               >
                 View Demo
               </Button>
@@ -520,10 +520,10 @@ function Hero() {
                 { label: "Templates Available", end: 200, suffix: "+" },
               ].map((stat) => (
                 <div key={stat.label}>
-                  <div className="text-2xl lg:text-3xl font-bold text-white">
+                  <div className="text-2xl lg:text-3xl font-bold text-foreground">
                     <AnimatedCounter end={stat.end} suffix={stat.suffix} />
                   </div>
-                  <div className="text-xs lg:text-sm text-white/40 mt-1">{stat.label}</div>
+                  <div className="text-xs lg:text-sm text-foreground/40 mt-1">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -538,7 +538,6 @@ function Hero() {
             style={{ y }}
           >
             <div className="relative">
-              {/* Wave accent */}
               <div className="absolute -top-20 -right-20 w-[300px] h-[300px] opacity-[0.04]">
                 <svg viewBox="0 0 200 200" className="w-full h-full">
                   <path d="M0,100 C40,60 60,140 100,100 C140,60 160,140 200,100" stroke="#7A0C12" strokeWidth="2" fill="none" />
@@ -560,14 +559,14 @@ function Hero() {
 
 function TrustBar() {
   return (
-    <div className="border-y border-white/[0.06] py-12 lg:py-14">
+    <div className="border-y border-border py-12 lg:py-14">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-24">
-        <p className="text-xs text-white/30 text-center uppercase tracking-[0.15em] mb-8">
+        <p className="text-xs text-foreground/30 text-center uppercase tracking-[0.15em] mb-8">
           Trusted by leading organizations
         </p>
         <div className="flex flex-wrap items-center justify-center gap-8 lg:gap-16">
           {["University", "Institute", "Academy", "Organization", "College", "School"].map((name, i) => (
-            <div key={name} className="flex items-center gap-2 text-white/20 hover:text-white/40 transition-colors">
+            <div key={name} className="flex items-center gap-2 text-foreground/20 hover:text-foreground/40 transition-colors">
               <Award className="w-5 h-5" />
               <span className="text-sm font-medium">{name}</span>
             </div>
@@ -661,7 +660,7 @@ function HowItWorks() {
 
 function DashboardPreview() {
   return (
-    <Section className="bg-white/[0.01]">
+    <Section className="bg-card/50">
       <SectionHeading
         label="Dashboard"
         title="Full control at your fingertips"
@@ -684,7 +683,7 @@ function DashboardPreview() {
 
 function EditorPreview() {
   return (
-    <Section className="bg-white/[0.01]">
+    <Section className="bg-card/50">
       <SectionHeading
         label="Certificate Editor"
         title="Design certificates with powerful editing tools"
@@ -697,17 +696,17 @@ function EditorPreview() {
         transition={{ duration: 0.7, ease }}
         className="max-w-5xl"
       >
-        <div className="rounded-2xl border border-white/[0.06] bg-[#0A0A0A] overflow-hidden shadow-2xl shadow-black/40">
+        <div className="rounded-2xl border border-border bg-background overflow-hidden shadow-2xl shadow-black/20">
           {/* Editor Top Bar */}
-          <div className="flex items-center gap-2 px-4 h-10 border-b border-white/[0.06]">
+          <div className="flex items-center gap-2 px-4 h-10 border-b border-border">
             <div className="flex gap-1.5">
-              <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
-              <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
-              <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
+              <div className="w-2.5 h-2.5 rounded-full bg-foreground/10" />
+              <div className="w-2.5 h-2.5 rounded-full bg-foreground/10" />
+              <div className="w-2.5 h-2.5 rounded-full bg-foreground/10" />
             </div>
             <div className="flex items-center gap-1 ml-4">
               {["Design", "Elements", "Text", "Upload"].map((tab) => (
-                <span key={tab} className={`text-[10px] px-3 py-1 rounded-md ${tab === "Design" ? "bg-white/[0.08] text-white/80" : "text-white/30 hover:text-white/60"}`}>
+                <span key={tab} className={`text-[10px] px-3 py-1 rounded-md ${tab === "Design" ? "bg-muted text-foreground/80" : "text-foreground/30 hover:text-foreground/60"}`}>
                   {tab}
                 </span>
               ))}
@@ -716,8 +715,8 @@ function EditorPreview() {
           {/* Editor Body - 3 column layout */}
           <div className="grid grid-cols-12 min-h-[400px] lg:min-h-[500px]">
             {/* Left Sidebar - Tools */}
-            <div className="col-span-3 border-r border-white/[0.06] p-4 space-y-3">
-              <div className="text-[10px] font-medium text-white/40 uppercase tracking-[0.1em]">Elements</div>
+            <div className="col-span-3 border-r border-border p-4 space-y-3">
+              <div className="text-[10px] font-medium text-foreground/40 uppercase tracking-[0.1em]">Elements</div>
               {[
                 { label: "Text", icon: FileText },
                 { label: "Image", icon: Image },
@@ -726,7 +725,7 @@ function EditorPreview() {
               ].map((el) => {
                 const Icon = el.icon;
                 return (
-                  <div key={el.label} className="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-white/[0.04] text-white/40 hover:text-white/70 transition-all cursor-pointer">
+                  <div key={el.label} className="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-muted text-foreground/40 hover:text-foreground/70 transition-all cursor-pointer">
                     <Icon className="w-3.5 h-3.5" />
                     <span className="text-xs">{el.label}</span>
                   </div>
@@ -734,36 +733,36 @@ function EditorPreview() {
               })}
             </div>
             {/* Center Canvas */}
-            <div className="col-span-6 bg-white/[0.02] flex items-center justify-center p-6">
-              <div className="w-full max-w-[300px] aspect-[1.4/1] rounded-lg border-2 border-dashed border-white/[0.08] bg-white/[0.02] flex flex-col items-center justify-center">
-                <Award className="w-8 h-8 text-white/10 mb-2" />
-                <div className="w-24 h-1.5 rounded bg-white/[0.06] mb-1.5" />
-                <div className="w-16 h-1 rounded bg-white/[0.04]" />
+            <div className="col-span-6 bg-muted flex items-center justify-center p-6">
+              <div className="w-full max-w-[300px] aspect-[1.4/1] rounded-lg border-2 border-dashed border-border bg-card flex flex-col items-center justify-center">
+                <Award className="w-8 h-8 text-foreground/10 mb-2" />
+                <div className="w-24 h-1.5 rounded bg-muted mb-1.5" />
+                <div className="w-16 h-1 rounded bg-muted/50" />
               </div>
             </div>
             {/* Right Property Panel */}
-            <div className="col-span-3 border-l border-white/[0.06] p-4 space-y-4">
-              <div className="text-[10px] font-medium text-white/40 uppercase tracking-[0.1em]">Properties</div>
+            <div className="col-span-3 border-l border-border p-4 space-y-4">
+              <div className="text-[10px] font-medium text-foreground/40 uppercase tracking-[0.1em]">Properties</div>
               {[
                 { label: "Font Size", width: "w-3/4" },
                 { label: "Color", width: "w-1/2" },
                 { label: "Opacity", width: "w-2/3" },
               ].map((prop) => (
                 <div key={prop.label} className="space-y-1.5">
-                  <div className="text-[10px] text-white/30">{prop.label}</div>
-                  <div className={`h-1.5 rounded bg-white/[0.06] ${prop.width}`} />
+                  <div className="text-[10px] text-foreground/30">{prop.label}</div>
+                  <div className={`h-1.5 rounded bg-muted ${prop.width}`} />
                 </div>
               ))}
               <div className="pt-2">
                 <div className="flex items-center gap-2">
-                  <div className="w-5 h-5 rounded bg-[#7A0C12]/20 flex items-center justify-center">
-                    <span className="text-[8px] text-[#7A0C12] font-bold">B</span>
+                  <div className="w-5 h-5 rounded bg-primary/20 flex items-center justify-center">
+                    <span className="text-[8px] text-primary font-bold">B</span>
                   </div>
-                  <div className="w-5 h-5 rounded bg-white/[0.04] flex items-center justify-center">
-                    <span className="text-[8px] text-white/40 italic">I</span>
+                  <div className="w-5 h-5 rounded bg-muted flex items-center justify-center">
+                    <span className="text-[8px] text-foreground/40 italic">I</span>
                   </div>
-                  <div className="w-5 h-5 rounded bg-white/[0.04] flex items-center justify-center">
-                    <span className="text-[8px] text-white/40 underline">U</span>
+                  <div className="w-5 h-5 rounded bg-muted flex items-center justify-center">
+                    <span className="text-[8px] text-foreground/40 underline">U</span>
                   </div>
                 </div>
               </div>
@@ -801,7 +800,7 @@ function TemplatesPreview() {
 
 function VerificationPreview() {
   return (
-    <Section className="bg-white/[0.01]">
+    <Section className="bg-card/50">
       <SectionHeading
         label="Verification"
         title="Instant certificate verification"
@@ -814,7 +813,7 @@ function VerificationPreview() {
         transition={{ duration: 0.7, ease }}
         className="max-w-lg"
       >
-        <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-8 lg:p-10 text-center">
+        <div className="rounded-2xl border border-border bg-card p-8 lg:p-10 text-center">
           <div className="w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-6">
             <BadgeCheck className="w-8 h-8 text-green-400" />
           </div>
@@ -822,24 +821,24 @@ function VerificationPreview() {
             <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
             <span className="text-xs font-medium text-green-400">VALID CERTIFICATE</span>
           </div>
-          <h3 className="text-xl font-semibold text-white mb-2">Alex Johnson</h3>
-          <p className="text-sm text-white/50 mb-4">Completed Advanced Web Development</p>
-          <div className="space-y-2 text-sm text-white/40">
-            <div className="flex justify-between py-2 border-b border-white/[0.04]">
+          <h3 className="text-xl font-semibold text-foreground mb-2">Alex Johnson</h3>
+          <p className="text-sm text-foreground/50 mb-4">Completed Advanced Web Development</p>
+          <div className="space-y-2 text-sm text-foreground/40">
+            <div className="flex justify-between py-2 border-b border-border/50">
               <span>Event</span>
-              <span className="text-white/70">Tech Summit 2026</span>
+              <span className="text-foreground/70">Tech Summit 2026</span>
             </div>
-            <div className="flex justify-between py-2 border-b border-white/[0.04]">
+            <div className="flex justify-between py-2 border-b border-border/50">
               <span>Date</span>
-              <span className="text-white/70">June 15, 2026</span>
+              <span className="text-foreground/70">June 15, 2026</span>
             </div>
             <div className="flex justify-between py-2">
               <span>Certificate ID</span>
-              <span className="text-white/70 font-mono text-xs">CID-A8F3-4B2C</span>
+              <span className="text-foreground/70 font-mono text-xs">CID-A8F3-4B2C</span>
             </div>
           </div>
-          <div className="mt-6 p-4 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-            <QrCode className="w-12 h-12 text-white/30 mx-auto" />
+          <div className="mt-6 p-4 rounded-xl bg-card border border-border">
+            <QrCode className="w-12 h-12 text-foreground/30 mx-auto" />
           </div>
         </div>
       </motion.div>
@@ -967,20 +966,20 @@ function CTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease }}
-          className="relative rounded-3xl border border-[#7A0C12]/20 bg-gradient-to-br from-[#7A0C12]/5 to-transparent p-10 lg:p-16 xl:p-20 overflow-hidden"
+          className="relative rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/5 to-transparent p-10 lg:p-16 xl:p-20 overflow-hidden"
         >
-          <div className="absolute top-0 right-0 w-[300px] h-[300px] rounded-full bg-[#7A0C12]/5 blur-[100px]" />
+          <div className="absolute top-0 right-0 w-[300px] h-[300px] rounded-full bg-primary/5 blur-[100px]" />
           <div className="relative z-10 text-center max-w-2xl mx-auto">
-            <h2 className="text-3xl lg:text-4xl font-bold text-white tracking-tight mb-4">
+            <h2 className="text-3xl lg:text-4xl font-bold text-foreground tracking-tight mb-4">
               Ready to simplify certificate management?
             </h2>
-            <p className="text-sm lg:text-base text-white/50 leading-relaxed mb-8 max-w-lg mx-auto">
+            <p className="text-sm lg:text-base text-foreground/50 leading-relaxed mb-8 max-w-lg mx-auto">
               Join thousands of organizations that trust CertHub for their digital certificate needs. Start free, no credit card required.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Button
                 onClick={() => navigate("/auth")}
-                className="bg-[#7A0C12] hover:bg-[#7A0C12]/90 text-white rounded-xl px-8 h-12 lg:h-14 text-sm lg:text-base font-medium shadow-lg shadow-[#7A0C12]/20"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl px-8 h-12 lg:h-14 text-sm lg:text-base font-medium shadow-lg shadow-primary/20"
               >
                 Get Started Free
                 <ArrowRight className="ml-2 w-4 h-4" />
@@ -988,12 +987,12 @@ function CTA() {
               <Button
                 onClick={() => navigate("/auth")}
                 variant="outline"
-                className="border-white/[0.12] text-white/70 hover:text-white hover:bg-white/[0.06] rounded-xl px-8 h-12 lg:h-14 text-sm lg:text-base font-medium"
+                className="border-border text-foreground/70 hover:text-foreground hover:bg-muted rounded-xl px-8 h-12 lg:h-14 text-sm lg:text-base font-medium"
               >
                 Talk to Sales
               </Button>
             </div>
-            <p className="text-xs text-white/30 mt-6">No credit card required • Free plan included • Cancel anytime</p>
+            <p className="text-xs text-foreground/30 mt-6">No credit card required • Free plan included • Cancel anytime</p>
           </div>
         </motion.div>
       </div>
@@ -1005,7 +1004,7 @@ function CTA() {
 
 export default function Landing() {
   return (
-    <div className="min-h-screen bg-[#0A0A0A]">
+    <div className="min-h-screen bg-background">
       <Navbar />
       <Hero />
       <TrustBar />

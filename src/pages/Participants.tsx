@@ -57,7 +57,7 @@ export default function Participants() {
       const text = await file.text();
       const lines = text.split("\n").filter(Boolean);
       const data = lines.slice(1).map(line => {
-        const [name, email] = line.split(",").map(s => s.trim());
+        const [name, email] = line.split(",").map((s: string) => s.trim());
         return { name, email, organizationId: orgId as any };
       });
 
@@ -104,8 +104,8 @@ export default function Participants() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-bold text-white tracking-tight">Participants</h1>
-          <p className="text-sm text-white/40 mt-1">
+          <h1 className="text-2xl lg:text-3xl font-bold text-foreground tracking-tight">Participants</h1>
+          <p className="text-sm text-foreground/40 mt-1">
             {stats ? `${stats.total} total · ${stats.withCertificates} have certificates` : "Manage certificate recipients"}
           </p>
         </div>
@@ -119,7 +119,7 @@ export default function Participants() {
           />
           <Button
             variant="outline"
-            className="border-white/[0.12] text-white/70 hover:text-white hover:bg-white/[0.06] rounded-xl h-10 text-sm"
+            className="border-border text-foreground/70 hover:text-foreground hover:bg-muted rounded-xl h-10 text-sm"
             onClick={() => fileInputRef.current?.click()}
           >
             <Upload className="w-4 h-4 mr-2" />
@@ -127,7 +127,7 @@ export default function Participants() {
           </Button>
           <Button
             variant="outline"
-            className="border-white/[0.12] text-white/70 hover:text-white hover:bg-white/[0.06] rounded-xl h-10 text-sm"
+            className="border-border text-foreground/70 hover:text-foreground hover:bg-muted rounded-xl h-10 text-sm"
             onClick={handleExport}
           >
             <Download className="w-4 h-4 mr-2" />
@@ -135,7 +135,7 @@ export default function Participants() {
           </Button>
           <Button
             onClick={handleAddParticipant}
-            className="bg-[#7A0C12] hover:bg-[#7A0C12]/90 text-white rounded-xl h-10 text-sm"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl h-10 text-sm"
           >
             <Plus className="w-4 h-4 mr-2" />
             Add Participant
@@ -148,25 +148,25 @@ export default function Participants() {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#7A0C12]/10 border border-[#7A0C12]/20"
+          className="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/10 border border-primary/20"
         >
-          <span className="text-sm text-white/70">{selectedIds.size} selected</span>
-          <div className="w-px h-4 bg-white/[0.06]" />
+          <span className="text-sm text-foreground/70">{selectedIds.size} selected</span>
+          <div className="w-px h-4 bg-border" />
           <button onClick={handleBulkDelete} className="text-xs text-red-400 hover:text-red-300 font-medium">Delete All</button>
-          <button onClick={() => setSelectedIds(new Set())} className="text-xs text-white/30 hover:text-white">Cancel</button>
+          <button onClick={() => setSelectedIds(new Set())} className="text-xs text-foreground/30 hover:text-foreground">Cancel</button>
         </motion.div>
       )}
 
       {/* Filters */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
         <div className="relative flex-1 max-w-xs">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground/30" />
           <input
             type="text"
             placeholder="Search participants..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full h-10 pl-10 pr-4 rounded-xl bg-white/[0.04] border border-white/[0.06] text-sm text-white/70 placeholder:text-white/30 outline-none focus:border-[#7A0C12]/50 transition-colors"
+            className="w-full h-10 pl-10 pr-4 rounded-xl bg-muted border border-border text-sm text-foreground/70 placeholder:text-foreground/30 outline-none focus:border-primary/50 transition-colors"
           />
         </div>
       </div>
@@ -175,23 +175,23 @@ export default function Participants() {
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl border border-white/[0.06] bg-white/[0.02] overflow-hidden"
+        className="rounded-2xl border border-border bg-card overflow-hidden"
       >
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-white/[0.06]">
+              <tr className="border-b border-border">
                 <th className="w-10 px-4 py-4">
-                  <button onClick={toggleSelectAll} className="text-white/30 hover:text-white">
+                  <button onClick={toggleSelectAll} className="text-foreground/30 hover:text-foreground">
                     {selectedIds.size === filtered.length && filtered.length > 0
-                      ? <CheckSquare className="w-4 h-4 text-[#7A0C12]" />
+                      ? <CheckSquare className="w-4 h-4 text-primary" />
                       : <Square className="w-4 h-4" />}
                   </button>
                 </th>
-                <th className="text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-white/30 px-6 py-4">Name</th>
-                <th className="text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-white/30 px-6 py-4">Email</th>
-                <th className="text-center text-[10px] font-semibold uppercase tracking-[0.1em] text-white/30 px-6 py-4">Certificates</th>
-                <th className="text-right text-[10px] font-semibold uppercase tracking-[0.1em] text-white/30 px-6 py-4">Actions</th>
+                <th className="text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground/30 px-6 py-4">Name</th>
+                <th className="text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground/30 px-6 py-4">Email</th>
+                <th className="text-center text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground/30 px-6 py-4">Certificates</th>
+                <th className="text-right text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground/30 px-6 py-4">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -199,9 +199,9 @@ export default function Participants() {
                 <tr>
                   <td colSpan={5} className="px-6 py-16 text-center">
                     <div className="flex flex-col items-center gap-3">
-                      <Users className="w-8 h-8 text-white/10" />
-                      <p className="text-sm text-white/30">No participants found</p>
-                      <p className="text-xs text-white/20">Import a CSV or add participants manually</p>
+                      <Users className="w-8 h-8 text-foreground/10" />
+                      <p className="text-sm text-foreground/30">No participants found</p>
+                      <p className="text-xs text-foreground/20">Import a CSV or add participants manually</p>
                     </div>
                   </td>
                 </tr>
@@ -212,28 +212,28 @@ export default function Participants() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: i * 0.02 }}
-                    className="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.02] transition-colors"
+                    className="border-b border-border/50 last:border-0 hover:bg-muted transition-colors"
                   >
                     <td className="px-4 py-4">
-                      <button onClick={() => toggleSelect(p._id)} className="text-white/30 hover:text-white">
+                      <button onClick={() => toggleSelect(p._id)} className="text-foreground/30 hover:text-foreground">
                         {selectedIds.has(p._id)
-                          ? <CheckSquare className="w-4 h-4 text-[#7A0C12]" />
+                          ? <CheckSquare className="w-4 h-4 text-primary" />
                           : <Square className="w-4 h-4" />}
                       </button>
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-[#7A0C12]/10 flex items-center justify-center text-xs font-medium text-[#7A0C12]">
+                        <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-xs font-medium text-primary">
                           {p.name.split(" ").map((n: string) => n[0]).join("")}
                         </div>
-                        <span className="text-sm text-white/80">{p.name}</span>
+                        <span className="text-sm text-foreground/80">{p.name}</span>
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <span className="text-sm text-white/50">{p.email}</span>
+                      <span className="text-sm text-foreground/50">{p.email}</span>
                     </td>
                     <td className="px-6 py-4 text-center">
-                      <span className="text-sm text-white/70">{p.certificateCount || 0}</span>
+                      <span className="text-sm text-foreground/70">{p.certificateCount || 0}</span>
                     </td>
                     <td className="px-6 py-4 text-right">
                       <div className="flex items-center justify-end gap-1">
@@ -245,13 +245,13 @@ export default function Participants() {
                               toast.success("Updated");
                             }
                           }}
-                          className="p-1.5 rounded-lg hover:bg-white/[0.06] text-white/30 hover:text-white transition-colors"
+                          className="p-1.5 rounded-lg hover:bg-muted text-foreground/30 hover:text-foreground transition-colors"
                         >
                           <Edit className="w-4 h-4" />
                         </button>
                         <button
                           onClick={async () => { await removeParticipant({ id: p._id }); toast.success("Removed"); }}
-                          className="p-1.5 rounded-lg hover:bg-white/[0.06] text-white/30 hover:text-red-400 transition-colors"
+                          className="p-1.5 rounded-lg hover:bg-muted text-foreground/30 hover:text-red-400 transition-colors"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -263,14 +263,14 @@ export default function Participants() {
             </tbody>
           </table>
         </div>
-        <div className="flex items-center justify-between px-6 py-4 border-t border-white/[0.06]">
-          <p className="text-xs text-white/30">
+        <div className="flex items-center justify-between px-6 py-4 border-t border-border">
+          <p className="text-xs text-foreground/30">
             {stats ? `Showing ${filtered.length} of ${stats.total} participants` : "Loading..."}
           </p>
           <div className="flex items-center gap-2">
-            <button className="px-3 py-1.5 rounded-lg border border-white/[0.06] text-xs text-white/40 hover:text-white hover:bg-white/[0.04] transition-colors">Previous</button>
-            <button className="px-3 py-1.5 rounded-lg bg-[#7A0C12]/10 border border-[#7A0C12]/30 text-xs text-[#7A0C12]">1</button>
-            <button className="px-3 py-1.5 rounded-lg border border-white/[0.06] text-xs text-white/40 hover:text-white hover:bg-white/[0.04] transition-colors">Next</button>
+            <button className="px-3 py-1.5 rounded-lg border border-border text-xs text-foreground/40 hover:text-foreground hover:bg-muted transition-colors">Previous</button>
+            <button className="px-3 py-1.5 rounded-lg bg-primary/10 border border-primary/30 text-xs text-primary">1</button>
+            <button className="px-3 py-1.5 rounded-lg border border-border text-xs text-foreground/40 hover:text-foreground hover:bg-muted transition-colors">Next</button>
           </div>
         </div>
       </motion.div>

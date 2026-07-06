@@ -16,14 +16,14 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#0A0A0A] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           className="flex flex-col items-center gap-3"
         >
-          <Loader2 className="w-5 h-5 text-white/30 animate-spin" />
-          <span className="text-sm text-white/30">Loading...</span>
+          <Loader2 className="w-5 h-5 text-foreground/30 animate-spin" />
+          <span className="text-sm text-foreground/30">Loading...</span>
         </motion.div>
       </div>
     );

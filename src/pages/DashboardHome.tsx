@@ -110,29 +110,29 @@ export default function DashboardHome() {
     return (
       <div className="space-y-8">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-bold text-white tracking-tight">Welcome to CertHub</h1>
-          <p className="text-sm text-white/40 mt-1">Get started by creating your organization</p>
+          <h1 className="text-2xl lg:text-3xl font-bold text-foreground tracking-tight">Welcome to CertHub</h1>
+          <p className="text-sm text-foreground/40 mt-1">Get started by creating your organization</p>
         </div>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-12 text-center max-w-lg mx-auto"
+          className="rounded-2xl border border-border bg-card p-12 text-center max-w-lg mx-auto"
         >
-          <div className="w-16 h-16 rounded-2xl bg-[#7A0C12]/10 flex items-center justify-center mx-auto mb-6">
-            <Database className="w-7 h-7 text-[#7A0C12]" />
+          <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-6">
+            <Database className="w-7 h-7 text-primary" />
           </div>
-          <h2 className="text-xl font-bold text-white mb-2">No organization yet</h2>
-          <p className="text-sm text-white/40 mb-6">Create an organization to start issuing certificates, managing templates, and more.</p>
+          <h2 className="text-xl font-bold text-foreground mb-2">No organization yet</h2>
+          <p className="text-sm text-foreground/40 mb-6">Create an organization to start issuing certificates, managing templates, and more.</p>
           <div className="flex flex-col gap-3 items-center">
             <Button
               onClick={handleSeedData}
               disabled={isSeeding}
-              className="bg-[#7A0C12] hover:bg-[#7A0C12]/90 text-white rounded-xl h-11 px-8"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl h-11 px-8"
             >
               {isSeeding ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Sparkles className="w-4 h-4 mr-2" />}
               Load Demo Data
             </Button>
-            <p className="text-xs text-white/20">One click to create sample data and explore all features</p>
+            <p className="text-xs text-foreground/20">One click to create sample data and explore all features</p>
           </div>
         </motion.div>
       </div>
@@ -144,17 +144,17 @@ export default function DashboardHome() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-bold text-white tracking-tight">
+          <h1 className="text-2xl lg:text-3xl font-bold text-foreground tracking-tight">
             {orgData?.name || "Dashboard"}
           </h1>
-          <p className="text-sm text-white/40 mt-1">Overview of your certificate management</p>
+          <p className="text-sm text-foreground/40 mt-1">Overview of your certificate management</p>
         </div>
         <div className="flex items-center gap-3">
           <Button
             onClick={handleSeedData}
             disabled={isSeeding}
             variant="outline"
-            className="border-white/[0.12] text-white/50 hover:text-white hover:bg-white/[0.04] rounded-xl h-9 text-xs"
+            className="border-border text-foreground/50 hover:text-foreground hover:bg-muted rounded-xl h-9 text-xs"
           >
             {isSeeding ? <Loader2 className="w-3 h-3 animate-spin mr-1.5" /> : <Database className="w-3 h-3 mr-1.5" />}
             Seed Demo Data
@@ -177,12 +177,12 @@ export default function DashboardHome() {
               variants={fadeInUp}
               custom={i}
               onClick={() => navigate(action.href)}
-              className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-white/[0.06] hover:bg-white/[0.04] transition-all duration-200 group"
+              className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-border hover:bg-muted transition-all duration-200 group"
             >
-              <div className="w-8 h-8 rounded-lg bg-white/[0.04] flex items-center justify-center text-white/40 group-hover:text-white transition-colors">
+              <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center text-foreground/40 group-hover:text-foreground transition-colors">
                 <Icon className="w-4 h-4" />
               </div>
-              <span className="text-sm font-medium text-white/50 group-hover:text-white transition-colors">{action.label}</span>
+              <span className="text-sm font-medium text-foreground/50 group-hover:text-foreground transition-colors">{action.label}</span>
             </motion.button>
           );
         })}
@@ -200,21 +200,21 @@ export default function DashboardHome() {
               animate="visible"
               custom={i}
               onClick={stat.onClick}
-              className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5 lg:p-6 text-left hover:bg-white/[0.04] transition-all duration-200"
+              className="rounded-2xl border border-border bg-card p-5 lg:p-6 text-left hover:bg-muted transition-all duration-200"
             >
               <div className="flex items-center justify-between mb-4">
-                <div className="w-9 h-9 rounded-xl bg-white/[0.04] flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center">
                   <Icon className="w-4 h-4" />
                 </div>
                 <div className={`flex items-center gap-0.5 text-xs font-medium ${
-                  stat.trend === "up" ? "text-white/40" : "text-white/30"
+                  stat.trend === "up" ? "text-foreground/40" : "text-foreground/30"
                 }`}>
                   {stat.trend === "up" ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
                   {stat.change}
                 </div>
               </div>
-              <div className="text-2xl lg:text-3xl font-bold text-white mb-1">{stat.value}</div>
-              <div className="text-xs text-white/40">{stat.label}</div>
+              <div className="text-2xl lg:text-3xl font-bold text-foreground mb-1">{stat.value}</div>
+              <div className="text-xs text-foreground/40">{stat.label}</div>
             </motion.button>
           );
         })}
@@ -227,17 +227,17 @@ export default function DashboardHome() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="lg:col-span-2 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6 lg:p-8"
+          className="lg:col-span-2 rounded-2xl border border-border bg-card p-6 lg:p-8"
         >
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h3 className="text-base font-semibold text-white">Certificate Issuance</h3>
-              <p className="text-xs text-white/40 mt-0.5">Monthly overview</p>
+              <h3 className="text-base font-semibold text-foreground">Certificate Issuance</h3>
+              <p className="text-xs text-foreground/40 mt-0.5">Monthly overview</p>
             </div>
             <div className="flex items-center gap-2">
               <div className="flex items-center gap-1.5">
-                <div className="w-2 h-2 rounded-full bg-[#7A0C12]" />
-                <span className="text-xs text-white/40">{orgData?.name || "2026"}</span>
+                <div className="w-2 h-2 rounded-full bg-primary" />
+                <span className="text-xs text-foreground/40">{orgData?.name || "2026"}</span>
               </div>
             </div>
           </div>
@@ -245,10 +245,10 @@ export default function DashboardHome() {
             {monthValues.map((value, i) => (
               <div key={i} className="flex-1 flex flex-col items-center gap-2">
                 <div
-                  className="w-full rounded-t-md bg-gradient-to-t from-[#7A0C12]/80 to-[#7A0C12]/20 transition-all duration-500 hover:from-[#7A0C12] cursor-pointer"
+                  className="w-full rounded-t-md bg-gradient-to-t from-primary/80 to-primary/20 transition-all duration-500 hover:from-primary cursor-pointer"
                   style={{ height: `${(value / maxValue) * 100}%` }}
                 />
-                <span className="text-[10px] text-white/30">{monthLabels[i]}</span>
+                <span className="text-[10px] text-foreground/30">{monthLabels[i]}</span>
               </div>
             ))}
           </div>
@@ -259,17 +259,17 @@ export default function DashboardHome() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.25 }}
-          className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6 lg:p-8"
+          className="rounded-2xl border border-border bg-card p-6 lg:p-8"
         >
           <div className="flex items-center justify-between mb-6">
-            <h3 className="text-base font-semibold text-white">Recent Activity</h3>
-            <Activity className="w-4 h-4 text-white/30" />
+            <h3 className="text-base font-semibold text-foreground">Recent Activity</h3>
+            <Activity className="w-4 h-4 text-foreground/30" />
           </div>
           <div className="space-y-4">
             {recentActivity.length === 0 ? (
               <div className="text-center py-8">
-                <p className="text-xs text-white/30">No activity yet</p>
-                <p className="text-[10px] text-white/20 mt-1">Click "Seed Demo Data" to populate</p>
+                <p className="text-xs text-foreground/30">No activity yet</p>
+                <p className="text-[10px] text-foreground/20 mt-1">Click "Seed Demo Data" to populate</p>
               </div>
             ) : (
               recentActivity.slice(0, 5).map((item: any, i: number) => (
@@ -278,9 +278,9 @@ export default function DashboardHome() {
                     item.status === "completed" ? "bg-emerald-500" : item.status === "processing" ? "bg-amber-500 animate-pulse" : "bg-zinc-500"
                   }`} />
                   <div className="min-w-0">
-                    <p className="text-sm text-white/70 truncate">{item.action}</p>
-                    <p className="text-xs text-white/30 truncate mt-0.5">{item.item}</p>
-                    <p className="text-[10px] text-white/20 mt-0.5">{item.time}</p>
+                    <p className="text-sm text-foreground/70 truncate">{item.action}</p>
+                    <p className="text-xs text-foreground/30 truncate mt-0.5">{item.item}</p>
+                    <p className="text-[10px] text-foreground/20 mt-0.5">{item.time}</p>
                   </div>
                 </div>
               ))
@@ -296,9 +296,9 @@ export default function DashboardHome() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6 lg:p-8"
+          className="rounded-2xl border border-border bg-card p-6 lg:p-8"
         >
-          <h3 className="text-base font-semibold text-white mb-4">Certificate Status Breakdown</h3>
+          <h3 className="text-base font-semibold text-foreground mb-4">Certificate Status Breakdown</h3>
           <div className="space-y-4">
             {[
               { label: "Issued", value: dashboardStats?.issuedCertificates || 0, color: "bg-blue-500" },
@@ -310,10 +310,10 @@ export default function DashboardHome() {
               return (
                 <div key={item.label}>
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-xs text-white/40">{item.label}</span>
-                    <span className="text-xs text-white/60">{item.value}</span>
+                    <span className="text-xs text-foreground/40">{item.label}</span>
+                    <span className="text-xs text-foreground/60">{item.value}</span>
                   </div>
-                  <div className="h-2 rounded-full bg-white/[0.04] overflow-hidden">
+                  <div className="h-2 rounded-full bg-muted overflow-hidden">
                     <div
                       className={`h-full rounded-full ${item.color}`}
                       style={{ width: `${pct}%` }}
@@ -330,27 +330,27 @@ export default function DashboardHome() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.35 }}
-          className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6 lg:p-8"
+          className="rounded-2xl border border-border bg-card p-6 lg:p-8"
         >
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-base font-semibold text-white">Recent Certificates</h3>
-            <Award className="w-4 h-4 text-white/30" />
+            <h3 className="text-base font-semibold text-foreground">Recent Certificates</h3>
+            <Award className="w-4 h-4 text-foreground/30" />
           </div>
           <div className="space-y-3">
             {(!certificates || certificates.length === 0) ? (
               <div className="text-center py-8">
-                <p className="text-xs text-white/30">No certificates yet</p>
-                <p className="text-[10px] text-white/20 mt-1">Issue your first certificate to get started</p>
+                <p className="text-xs text-foreground/30">No certificates yet</p>
+                <p className="text-[10px] text-foreground/20 mt-1">Issue your first certificate to get started</p>
               </div>
             ) : (
               certificates.map((cert: any) => (
-                <div key={cert._id} className="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-white/[0.02] transition-colors">
+                <div key={cert._id} className="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-muted transition-colors">
                   <div>
-                    <p className="text-sm font-medium text-white/80">{cert.recipientName}</p>
+                    <p className="text-sm font-medium text-foreground/80">{cert.recipientName}</p>
                     <div className="flex items-center gap-2 mt-0.5">
-                      <span className="text-xs text-white/30">{cert.eventName}</span>
-                      <span className="text-xs text-white/20">•</span>
-                      <span className="text-xs text-white/20 font-mono">{cert.certificateId}</span>
+                      <span className="text-xs text-foreground/30">{cert.eventName}</span>
+                      <span className="text-xs text-foreground/20">•</span>
+                      <span className="text-xs text-foreground/20 font-mono">{cert.certificateId}</span>
                     </div>
                   </div>
                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${

@@ -417,25 +417,25 @@ export default function CertificateEditor() {
   };
 
   return (
-    <div className="h-screen bg-[#0A0A0A] flex flex-col">
+    <div className="h-screen bg-background flex flex-col">
       {/* Top Toolbar */}
-      <div className="h-14 border-b border-white/[0.06] flex items-center justify-between px-4 bg-[#0A0A0A] shrink-0">
+      <div className="h-14 border-b border-border flex items-center justify-between px-4 bg-background shrink-0">
         <div className="flex items-center gap-3">
-          <button onClick={() => navigate("/dashboard/templates")} className="p-2 rounded-lg hover:bg-white/[0.04] text-white/50 hover:text-white transition-colors">
+          <button onClick={() => navigate("/dashboard/templates")} className="p-2 rounded-lg hover:bg-muted text-foreground/50 hover:text-foreground transition-colors">
             <ArrowLeft className="w-4 h-4" />
           </button>
-          <div className="w-px h-5 bg-white/[0.06]" />
+          <div className="w-px h-5 bg-border" />
           <div className="flex items-center gap-1">
-            <button onClick={undo} disabled={historyIndex === 0} className="p-2 rounded-lg hover:bg-white/[0.04] text-white/50 hover:text-white transition-colors disabled:opacity-30">
+            <button onClick={undo} disabled={historyIndex === 0} className="p-2 rounded-lg hover:bg-muted text-foreground/50 hover:text-foreground transition-colors disabled:opacity-30">
               <Undo2 className="w-4 h-4" />
             </button>
-            <button onClick={redo} disabled={historyIndex >= history.length - 1} className="p-2 rounded-lg hover:bg-white/[0.04] text-white/50 hover:text-white transition-colors disabled:opacity-30">
+            <button onClick={redo} disabled={historyIndex >= history.length - 1} className="p-2 rounded-lg hover:bg-muted text-foreground/50 hover:text-foreground transition-colors disabled:opacity-30">
               <Redo2 className="w-4 h-4" />
             </button>
           </div>
-          <div className="w-px h-5 bg-white/[0.06]" />
+          <div className="w-px h-5 bg-border" />
           {/* Tools */}
-          <div className="flex items-center gap-1 bg-white/[0.04] rounded-xl p-1">
+          <div className="flex items-center gap-1 bg-muted rounded-xl p-1">
             {[
               { tool: "select", icon: MousePointer2 },
               { tool: "text", icon: Type },
@@ -447,28 +447,28 @@ export default function CertificateEditor() {
                 key={tool}
                 onClick={() => setActiveTool(tool as any)}
                 className={`p-2 rounded-lg transition-all ${
-                  activeTool === tool ? "bg-[#7A0C12]/20 text-[#7A0C12]" : "text-white/40 hover:text-white hover:bg-white/[0.04]"
+                  activeTool === tool ? "bg-primary/20 text-primary" : "text-foreground/40 hover:text-foreground hover:bg-muted"
                 }`}
               >
                 <Icon className="w-4 h-4" />
               </button>
             ))}
           </div>
-          <div className="w-px h-5 bg-white/[0.06]" />
+          <div className="w-px h-5 bg-border" />
           <div className="flex items-center gap-1">
-            <span className="text-xs text-white/40 mr-2">Canvas:</span>
+            <span className="text-xs text-foreground/40 mr-2">Canvas:</span>
             <button
               onClick={() => setCanvasBg("#FFFFFF")}
-              className={`w-5 h-5 rounded border ${canvasBg === "#FFFFFF" ? "border-[#7A0C12] ring-1 ring-[#7A0C12]" : "border-white/[0.12]"} bg-white`}
+              className={`w-5 h-5 rounded border ${canvasBg === "#FFFFFF" ? "border-primary ring-1 ring-primary" : "border-border"} bg-white`}
             />
             <button
               onClick={() => setCanvasBg("#F8F8F8")}
-              className={`w-5 h-5 rounded border ${canvasBg === "#F8F8F8" ? "border-[#7A0C12] ring-1 ring-[#7A0C12]" : "border-white/[0.12]"}`}
+              className={`w-5 h-5 rounded border ${canvasBg === "#F8F8F8" ? "border-primary ring-1 ring-primary" : "border-border"}`}
               style={{ background: "#F8F8F8" }}
             />
             <button
               onClick={() => setCanvasBg("#FFF8E7")}
-              className={`w-5 h-5 rounded border ${canvasBg === "#FFF8E7" ? "border-[#7A0C12] ring-1 ring-[#7A0C12]" : "border-white/[0.12]"}`}
+              className={`w-5 h-5 rounded border ${canvasBg === "#FFF8E7" ? "border-primary ring-1 ring-primary" : "border-border"}`}
               style={{ background: "#FFF8E7" }}
             />
           </div>
@@ -476,27 +476,27 @@ export default function CertificateEditor() {
 
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1">
-            <button onClick={() => setZoom(Math.max(25, zoom - 10))} className="p-1.5 rounded hover:bg-white/[0.04] text-white/40 hover:text-white">
+            <button onClick={() => setZoom(Math.max(25, zoom - 10))} className="p-1.5 rounded hover:bg-muted text-foreground/40 hover:text-foreground">
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
-            <span className="text-xs text-white/50 w-10 text-center">{zoom}%</span>
-            <button onClick={() => setZoom(Math.min(200, zoom + 10))} className="p-1.5 rounded hover:bg-white/[0.04] text-white/40 hover:text-white">
+            <span className="text-xs text-foreground/50 w-10 text-center">{zoom}%</span>
+            <button onClick={() => setZoom(Math.min(200, zoom + 10))} className="p-1.5 rounded hover:bg-muted text-foreground/40 hover:text-foreground">
               <ZoomIn className="w-3.5 h-3.5" />
             </button>
-            <button onClick={() => setZoom(100)} className="p-1.5 rounded ml-1 hover:bg-white/[0.04] text-white/30 hover:text-white">
+            <button onClick={() => setZoom(100)} className="p-1.5 rounded ml-1 hover:bg-muted text-foreground/30 hover:text-foreground">
               <Maximize2 className="w-3 h-3" />
             </button>
           </div>
-          <div className="w-px h-5 bg-white/[0.06]" />
+          <div className="w-px h-5 bg-border" />
           <button
             onClick={() => setSnapToGrid(!snapToGrid)}
             className={`p-2 rounded-lg transition-colors ${
-              snapToGrid ? "bg-[#7A0C12]/10 text-[#7A0C12]" : "text-white/30 hover:text-white hover:bg-white/[0.04]"
+              snapToGrid ? "bg-primary/10 text-primary" : "text-foreground/30 hover:text-foreground hover:bg-muted"
             }`}
           >
             <Grid3X3 className="w-4 h-4" />
           </button>
-          <Button className="bg-[#7A0C12] hover:bg-[#7A0C12]/90 text-white rounded-xl h-9 text-xs px-4">
+          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl h-9 text-xs px-4">
             <Save className="w-3.5 h-3.5 mr-1.5" />
             Save
           </Button>
@@ -506,12 +506,12 @@ export default function CertificateEditor() {
       {/* Main Editor Area */}
       <div className="flex-1 flex overflow-hidden">
         {/* Left Sidebar - Elements / Layers */}
-        <div className="w-56 border-r border-white/[0.06] flex flex-col bg-[#0A0A0A] shrink-0">
-          <div className="h-10 flex items-center border-b border-white/[0.06]">
+        <div className="w-56 border-r border-border flex flex-col bg-background shrink-0">
+          <div className="h-10 flex items-center border-b border-border">
             <button
               onClick={() => setShowLayers(true)}
               className={`flex-1 h-full text-xs font-medium transition-colors ${
-                showLayers ? "text-white border-b-2 border-[#7A0C12]" : "text-white/30 hover:text-white/50"
+                showLayers ? "text-foreground border-b-2 border-primary" : "text-foreground/30 hover:text-foreground/50"
               }`}
             >
               Elements
@@ -519,23 +519,23 @@ export default function CertificateEditor() {
           </div>
           <div className="flex-1 overflow-y-auto p-3 space-y-1">
             {/* Add Element Buttons */}
-            <button onClick={() => addElement("text")} className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-white/[0.04] text-white/60 hover:text-white text-xs transition-colors">
+            <button onClick={() => addElement("text")} className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-muted text-foreground/60 hover:text-foreground text-xs transition-colors">
               <Type className="w-3.5 h-3.5" />
               Add Text
             </button>
-            <button onClick={() => addElement("qr")} className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-white/[0.04] text-white/60 hover:text-white text-xs transition-colors">
+            <button onClick={() => addElement("qr")} className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-muted text-foreground/60 hover:text-foreground text-xs transition-colors">
               <QrCode className="w-3.5 h-3.5" />
               Add QR Code
             </button>
-            <button onClick={() => addElement("image")} className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-white/[0.04] text-white/60 hover:text-white text-xs transition-colors">
+            <button onClick={() => addElement("image")} className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-muted text-foreground/60 hover:text-foreground text-xs transition-colors">
               <Image className="w-3.5 h-3.5" />
               Add Image
             </button>
-            <button onClick={() => addElement("shape")} className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-white/[0.04] text-white/60 hover:text-white text-xs transition-colors">
+            <button onClick={() => addElement("shape")} className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-muted text-foreground/60 hover:text-foreground text-xs transition-colors">
               <Square className="w-3.5 h-3.5" />
               Add Shape
             </button>
-            <div className="h-px bg-white/[0.06] my-2" />
+            <div className="h-px bg-border my-2" />
             {/* Layer list */}
             <div className="space-y-0.5">
               {[...elements].reverse().map((el) => (
@@ -543,20 +543,20 @@ export default function CertificateEditor() {
                   key={el.id}
                   onClick={() => setSelectedId(el.id)}
                   className={`flex items-center gap-2 px-2.5 py-2 rounded-lg cursor-pointer transition-colors text-xs ${
-                    selectedId === el.id ? "bg-[#7A0C12]/10 text-white" : "text-white/40 hover:text-white hover:bg-white/[0.04]"
+                    selectedId === el.id ? "bg-primary/10 text-foreground" : "text-foreground/40 hover:text-foreground hover:bg-muted"
                   }`}
                 >
                   <button
                     onClick={(e) => { e.stopPropagation(); updateElementWithHistory(el.id, { visible: !el.visible }); }}
-                    className={`${el.visible ? "text-white/40" : "text-white/20"}`}
+                    className={`${el.visible ? "text-foreground/40" : "text-foreground/20"}`}
                   >
                     {el.visible ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
                   </button>
-                  <GripVertical className="w-3 h-3 shrink-0 text-white/20" />
+                  <GripVertical className="w-3 h-3 shrink-0 text-foreground/20" />
                   <span className="truncate flex-1 capitalize">{el.type}: {el.content.substring(0, 20)}</span>
                   <button
                     onClick={(e) => { e.stopPropagation(); updateElementWithHistory(el.id, { locked: !el.locked }); }}
-                    className={`${el.locked ? "text-amber-400" : "text-white/20 hover:text-white/40"}`}
+                    className={`${el.locked ? "text-amber-400" : "text-foreground/20 hover:text-foreground/40"}`}
                   >
                     {el.locked ? <Lock className="w-3 h-3" /> : <Unlock className="w-3 h-3" />}
                   </button>
@@ -569,14 +569,14 @@ export default function CertificateEditor() {
         {/* Canvas */}
         <div
           ref={canvasRef}
-          className="flex-1 flex items-center justify-center bg-[#0A0A0A] bg-[radial-gradient(ellipse_at_center,_rgba(122,12,18,0.03)_0%,_transparent_70%)] overflow-auto"
+          className="flex-1 flex items-center justify-center bg-background bg-[radial-gradient(ellipse_at_center,_rgba(122,12,18,0.03)_0%,_transparent_70%)] overflow-auto"
           onMouseMove={handleCanvasMouseMove}
           onMouseUp={handleCanvasMouseUp}
           onMouseLeave={handleCanvasMouseUp}
           onClick={handleCanvasClick}
         >
           <div
-            className="relative shadow-2xl"
+            className="relative shadow-2xl shadow-black/20"
             style={{
               width: canvasWidth * (zoom / 100),
               height: canvasHeight * (zoom / 100),
@@ -603,7 +603,7 @@ export default function CertificateEditor() {
                   key={el.id}
                   onMouseDown={(e) => handleElementMouseDown(e, el.id)}
                   className={`absolute cursor-move transition-shadow ${
-                    selectedId === el.id ? "ring-2 ring-[#7A0C12]/60 ring-offset-1 ring-offset-transparent" : ""
+                    selectedId === el.id ? "ring-2 ring-primary/60 ring-offset-1 ring-offset-transparent" : ""
                   }`}
                   style={{
                     left: el.x * (zoom / 100),
@@ -620,10 +620,10 @@ export default function CertificateEditor() {
                   {/* Resize handles */}
                   {selectedId === el.id && (
                     <>
-                      <div className="absolute -top-1 -left-1 w-2.5 h-2.5 bg-white border-2 border-[#7A0C12] rounded-sm cursor-nw-resize" />
-                      <div className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-white border-2 border-[#7A0C12] rounded-sm cursor-ne-resize" />
-                      <div className="absolute -bottom-1 -left-1 w-2.5 h-2.5 bg-white border-2 border-[#7A0C12] rounded-sm cursor-sw-resize" />
-                      <div className="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-white border-2 border-[#7A0C12] rounded-sm cursor-se-resize" />
+                      <div className="absolute -top-1 -left-1 w-2.5 h-2.5 bg-white border-2 border-primary rounded-sm cursor-nw-resize" />
+                      <div className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-white border-2 border-primary rounded-sm cursor-ne-resize" />
+                      <div className="absolute -bottom-1 -left-1 w-2.5 h-2.5 bg-white border-2 border-primary rounded-sm cursor-sw-resize" />
+                      <div className="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-white border-2 border-primary rounded-sm cursor-se-resize" />
                     </>
                   )}
                 </div>
@@ -633,9 +633,9 @@ export default function CertificateEditor() {
 
         {/* Right Sidebar - Properties */}
         {selectedElement && (
-          <div className="w-64 border-l border-white/[0.06] bg-[#0A0A0A] overflow-y-auto shrink-0">
-            <div className="h-10 flex items-center border-b border-white/[0.06] px-4">
-              <span className="text-xs font-medium text-white capitalize">
+          <div className="w-64 border-l border-border bg-background overflow-y-auto shrink-0">
+            <div className="h-10 flex items-center border-b border-border px-4">
+              <span className="text-xs font-medium text-foreground capitalize">
                 {selectedElement.type} Properties
               </span>
             </div>
@@ -643,35 +643,35 @@ export default function CertificateEditor() {
               {/* Content */}
               {selectedElement.type === "text" && (
                 <div className="space-y-2">
-                  <label className="text-[10px] font-medium text-white/30 uppercase tracking-wider">Content</label>
+                  <label className="text-[10px] font-medium text-foreground/30 uppercase tracking-wider">Content</label>
                   <textarea
                     value={selectedElement.content}
                     onChange={(e) => updateElementWithHistory(selectedElement.id, { content: e.target.value })}
-                    className="w-full h-20 px-3 py-2 rounded-xl bg-white/[0.04] border border-white/[0.06] text-xs text-white/70 placeholder:text-white/20 outline-none focus:border-[#7A0C12]/50 resize-none"
+                    className="w-full h-20 px-3 py-2 rounded-xl bg-muted border border-border text-xs text-foreground/70 placeholder:text-foreground/20 outline-none focus:border-primary/50 resize-none"
                   />
                 </div>
               )}
 
               {/* Position */}
               <div className="space-y-2">
-                <label className="text-[10px] font-medium text-white/30 uppercase tracking-wider">Position</label>
+                <label className="text-[10px] font-medium text-foreground/30 uppercase tracking-wider">Position</label>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <span className="text-[10px] text-white/30">X</span>
+                    <span className="text-[10px] text-foreground/30">X</span>
                     <input
                       type="number"
                       value={Math.round(selectedElement.x)}
                       onChange={(e) => updateElementWithHistory(selectedElement.id, { x: Number(e.target.value) })}
-                      className="w-full h-8 px-2 rounded-lg bg-white/[0.04] border border-white/[0.06] text-xs text-white/70 outline-none focus:border-[#7A0C12]/50"
+                      className="w-full h-8 px-2 rounded-lg bg-muted border border-border text-xs text-foreground/70 outline-none focus:border-primary/50"
                     />
                   </div>
                   <div>
-                    <span className="text-[10px] text-white/30">Y</span>
+                    <span className="text-[10px] text-foreground/30">Y</span>
                     <input
                       type="number"
                       value={Math.round(selectedElement.y)}
                       onChange={(e) => updateElementWithHistory(selectedElement.id, { y: Number(e.target.value) })}
-                      className="w-full h-8 px-2 rounded-lg bg-white/[0.04] border border-white/[0.06] text-xs text-white/70 outline-none focus:border-[#7A0C12]/50"
+                      className="w-full h-8 px-2 rounded-lg bg-muted border border-border text-xs text-foreground/70 outline-none focus:border-primary/50"
                     />
                   </div>
                 </div>
@@ -679,24 +679,24 @@ export default function CertificateEditor() {
 
               {/* Size */}
               <div className="space-y-2">
-                <label className="text-[10px] font-medium text-white/30 uppercase tracking-wider">Size</label>
+                <label className="text-[10px] font-medium text-foreground/30 uppercase tracking-wider">Size</label>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <span className="text-[10px] text-white/30">Width</span>
+                    <span className="text-[10px] text-foreground/30">Width</span>
                     <input
                       type="number"
                       value={Math.round(selectedElement.width)}
                       onChange={(e) => updateElementWithHistory(selectedElement.id, { width: Number(e.target.value) })}
-                      className="w-full h-8 px-2 rounded-lg bg-white/[0.04] border border-white/[0.06] text-xs text-white/70 outline-none focus:border-[#7A0C12]/50"
+                      className="w-full h-8 px-2 rounded-lg bg-muted border border-border text-xs text-foreground/70 outline-none focus:border-primary/50"
                     />
                   </div>
                   <div>
-                    <span className="text-[10px] text-white/30">Height</span>
+                    <span className="text-[10px] text-foreground/30">Height</span>
                     <input
                       type="number"
                       value={Math.round(selectedElement.height)}
                       onChange={(e) => updateElementWithHistory(selectedElement.id, { height: Number(e.target.value) })}
-                      className="w-full h-8 px-2 rounded-lg bg-white/[0.04] border border-white/[0.06] text-xs text-white/70 outline-none focus:border-[#7A0C12]/50"
+                      className="w-full h-8 px-2 rounded-lg bg-muted border border-border text-xs text-foreground/70 outline-none focus:border-primary/50"
                     />
                   </div>
                 </div>
@@ -704,19 +704,19 @@ export default function CertificateEditor() {
 
               {/* Rotation & Opacity */}
               <div className="space-y-2">
-                <label className="text-[10px] font-medium text-white/30 uppercase tracking-wider">Transform</label>
+                <label className="text-[10px] font-medium text-foreground/30 uppercase tracking-wider">Transform</label>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <span className="text-[10px] text-white/30">Rotation</span>
+                    <span className="text-[10px] text-foreground/30">Rotation</span>
                     <input
                       type="number"
                       value={selectedElement.rotation}
                       onChange={(e) => updateElementWithHistory(selectedElement.id, { rotation: Number(e.target.value) })}
-                      className="w-full h-8 px-2 rounded-lg bg-white/[0.04] border border-white/[0.06] text-xs text-white/70 outline-none focus:border-[#7A0C12]/50"
+                      className="w-full h-8 px-2 rounded-lg bg-muted border border-border text-xs text-foreground/70 outline-none focus:border-primary/50"
                     />
                   </div>
                   <div>
-                    <span className="text-[10px] text-white/30">Opacity</span>
+                    <span className="text-[10px] text-foreground/30">Opacity</span>
                     <input
                       type="range"
                       min="0"
@@ -724,7 +724,7 @@ export default function CertificateEditor() {
                       step="0.05"
                       value={selectedElement.opacity}
                       onChange={(e) => updateElementWithHistory(selectedElement.id, { opacity: Number(e.target.value) })}
-                      className="w-full h-8 accent-[#7A0C12]"
+                      className="w-full h-8 accent-primary"
                     />
                   </div>
                 </div>
@@ -734,11 +734,11 @@ export default function CertificateEditor() {
               {selectedElement.type === "text" && (
                 <>
                   <div className="space-y-2">
-                    <label className="text-[10px] font-medium text-white/30 uppercase tracking-wider">Font</label>
+                    <label className="text-[10px] font-medium text-foreground/30 uppercase tracking-wider">Font</label>
                     <select
                       value={selectedElement.fontFamily}
                       onChange={(e) => updateElementWithHistory(selectedElement.id, { fontFamily: e.target.value })}
-                      className="w-full h-8 px-2 rounded-lg bg-white/[0.04] border border-white/[0.06] text-xs text-white/70 outline-none focus:border-[#7A0C12]/50"
+                      className="w-full h-8 px-2 rounded-lg bg-muted border border-border text-xs text-foreground/70 outline-none focus:border-primary/50"
                     >
                       {fontFamilies.map((f) => (
                         <option key={f} value={f}>{f}</option>
@@ -746,12 +746,12 @@ export default function CertificateEditor() {
                     </select>
                   </div>
                   <div className="space-y-2">
-                    <label className="text-[10px] font-medium text-white/30 uppercase tracking-wider">Style</label>
+                    <label className="text-[10px] font-medium text-foreground/30 uppercase tracking-wider">Style</label>
                     <div className="flex items-center gap-2">
                       <select
                         value={selectedElement.fontWeight}
                         onChange={(e) => updateElementWithHistory(selectedElement.id, { fontWeight: e.target.value })}
-                        className="flex-1 h-8 px-2 rounded-lg bg-white/[0.04] border border-white/[0.06] text-xs text-white/70 outline-none focus:border-[#7A0C12]/50"
+                        className="flex-1 h-8 px-2 rounded-lg bg-muted border border-border text-xs text-foreground/70 outline-none focus:border-primary/50"
                       >
                         {fontWeights.map((w) => (
                           <option key={w} value={w}>{w}</option>
@@ -761,12 +761,12 @@ export default function CertificateEditor() {
                         type="number"
                         value={selectedElement.fontSize}
                         onChange={(e) => updateElementWithHistory(selectedElement.id, { fontSize: Number(e.target.value) })}
-                        className="w-16 h-8 px-2 rounded-lg bg-white/[0.04] border border-white/[0.06] text-xs text-white/70 outline-none focus:border-[#7A0C12]/50"
+                        className="w-16 h-8 px-2 rounded-lg bg-muted border border-border text-xs text-foreground/70 outline-none focus:border-primary/50"
                       />
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <label className="text-[10px] font-medium text-white/30 uppercase tracking-wider">Alignment</label>
+                    <label className="text-[10px] font-medium text-foreground/30 uppercase tracking-wider">Alignment</label>
                     <div className="flex gap-1">
                       {[
                         { align: "left", icon: AlignLeft },
@@ -778,8 +778,8 @@ export default function CertificateEditor() {
                           onClick={() => updateElementWithHistory(selectedElement.id, { textAlign: align })}
                           className={`p-1.5 rounded-lg transition-colors ${
                             selectedElement.textAlign === align
-                              ? "bg-[#7A0C12]/10 text-[#7A0C12]"
-                              : "text-white/30 hover:text-white hover:bg-white/[0.04]"
+                              ? "bg-primary/10 text-primary"
+                              : "text-foreground/30 hover:text-foreground hover:bg-muted"
                           }`}
                         >
                           <Icon className="w-3.5 h-3.5" />
@@ -788,7 +788,7 @@ export default function CertificateEditor() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <label className="text-[10px] font-medium text-white/30 uppercase tracking-wider">Letter Spacing</label>
+                    <label className="text-[10px] font-medium text-foreground/30 uppercase tracking-wider">Letter Spacing</label>
                     <input
                       type="range"
                       min="0"
@@ -796,7 +796,7 @@ export default function CertificateEditor() {
                       step="0.5"
                       value={selectedElement.letterSpacing}
                       onChange={(e) => updateElementWithHistory(selectedElement.id, { letterSpacing: Number(e.target.value) })}
-                      className="w-full h-8 accent-[#7A0C12]"
+                      className="w-full h-8 accent-primary"
                     />
                   </div>
                 </>
@@ -804,7 +804,7 @@ export default function CertificateEditor() {
 
               {/* Color */}
               <div className="space-y-2">
-                <label className="text-[10px] font-medium text-white/30 uppercase tracking-wider">
+                <label className="text-[10px] font-medium text-foreground/30 uppercase tracking-wider">
                   {selectedElement.type === "text" ? "Text Color" : "Background"}
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -820,8 +820,8 @@ export default function CertificateEditor() {
                       }}
                       className={`w-5 h-5 rounded-full border transition-transform hover:scale-110 ${
                         (selectedElement.type === "text" ? selectedElement.color : selectedElement.backgroundColor) === c
-                          ? "border-white ring-1 ring-white scale-110"
-                          : "border-white/[0.12]"
+                          ? "border-foreground ring-1 ring-foreground scale-110"
+                          : "border-border"
                       }`}
                       style={{ backgroundColor: c }}
                     />
@@ -831,24 +831,24 @@ export default function CertificateEditor() {
 
               {/* Border */}
               <div className="space-y-2">
-                <label className="text-[10px] font-medium text-white/30 uppercase tracking-wider">Border</label>
+                <label className="text-[10px] font-medium text-foreground/30 uppercase tracking-wider">Border</label>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <span className="text-[10px] text-white/30">Width</span>
+                    <span className="text-[10px] text-foreground/30">Width</span>
                     <input
                       type="number"
                       value={selectedElement.borderWidth}
                       onChange={(e) => updateElementWithHistory(selectedElement.id, { borderWidth: Number(e.target.value) })}
-                      className="w-full h-8 px-2 rounded-lg bg-white/[0.04] border border-white/[0.06] text-xs text-white/70 outline-none focus:border-[#7A0C12]/50"
+                      className="w-full h-8 px-2 rounded-lg bg-muted border border-border text-xs text-foreground/70 outline-none focus:border-primary/50"
                     />
                   </div>
                   <div>
-                    <span className="text-[10px] text-white/30">Radius</span>
+                    <span className="text-[10px] text-foreground/30">Radius</span>
                     <input
                       type="number"
                       value={selectedElement.borderRadius}
                       onChange={(e) => updateElementWithHistory(selectedElement.id, { borderRadius: Number(e.target.value) })}
-                      className="w-full h-8 px-2 rounded-lg bg-white/[0.04] border border-white/[0.06] text-xs text-white/70 outline-none focus:border-[#7A0C12]/50"
+                      className="w-full h-8 px-2 rounded-lg bg-muted border border-border text-xs text-foreground/70 outline-none focus:border-primary/50"
                     />
                   </div>
                 </div>
@@ -856,36 +856,36 @@ export default function CertificateEditor() {
 
               {/* Shadow */}
               <div className="space-y-2">
-                <label className="text-[10px] font-medium text-white/30 uppercase tracking-wider">Shadow</label>
+                <label className="text-[10px] font-medium text-foreground/30 uppercase tracking-wider">Shadow</label>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <span className="text-[10px] text-white/30">Blur</span>
+                    <span className="text-[10px] text-foreground/30">Blur</span>
                     <input
                       type="number"
                       value={selectedElement.shadowBlur}
                       onChange={(e) => updateElementWithHistory(selectedElement.id, { shadowBlur: Number(e.target.value) })}
-                      className="w-full h-8 px-2 rounded-lg bg-white/[0.04] border border-white/[0.06] text-xs text-white/70 outline-none focus:border-[#7A0C12]/50"
+                      className="w-full h-8 px-2 rounded-lg bg-muted border border-border text-xs text-foreground/70 outline-none focus:border-primary/50"
                     />
                   </div>
                   <div>
-                    <span className="text-[10px] text-white/30">Color</span>
+                    <span className="text-[10px] text-foreground/30">Color</span>
                     <input
                       type="color"
                       value={selectedElement.shadowColor === "transparent" ? "#000000" : selectedElement.shadowColor}
                       onChange={(e) => updateElementWithHistory(selectedElement.id, { shadowColor: e.target.value })}
-                      className="w-full h-8 rounded-lg bg-white/[0.04] border border-white/[0.06]"
+                      className="w-full h-8 rounded-lg bg-muted border border-border"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Actions */}
-              <div className="space-y-2 pt-2 border-t border-white/[0.06]">
+              <div className="space-y-2 pt-2 border-t border-border">
                 <div className="flex gap-2">
-                  <button onClick={bringForward} className="flex-1 px-3 py-2 rounded-xl border border-white/[0.06] text-xs text-white/50 hover:text-white hover:bg-white/[0.04] transition-colors">
+                  <button onClick={bringForward} className="flex-1 px-3 py-2 rounded-xl border border-border text-xs text-foreground/50 hover:text-foreground hover:bg-muted transition-colors">
                     Bring Forward
                   </button>
-                  <button onClick={sendBackward} className="flex-1 px-3 py-2 rounded-xl border border-white/[0.06] text-xs text-white/50 hover:text-white hover:bg-white/[0.04] transition-colors">
+                  <button onClick={sendBackward} className="flex-1 px-3 py-2 rounded-xl border border-border text-xs text-foreground/50 hover:text-foreground hover:bg-muted transition-colors">
                     Send Backward
                   </button>
                 </div>
@@ -903,20 +903,20 @@ export default function CertificateEditor() {
       </div>
 
       {/* Bottom Status Bar */}
-      <div className="h-8 border-t border-white/[0.06] flex items-center justify-between px-4 bg-[#0A0A0A] shrink-0">
+      <div className="h-8 border-t border-border flex items-center justify-between px-4 bg-background shrink-0">
         <div className="flex items-center gap-3">
-          <span className="text-[10px] text-white/30">{canvasWidth} × {canvasHeight}px</span>
-          <span className="text-[10px] text-white/20">•</span>
-          <span className="text-[10px] text-white/30">{elements.length} elements</span>
+          <span className="text-[10px] text-foreground/30">{canvasWidth} × {canvasHeight}px</span>
+          <span className="text-[10px] text-foreground/20">•</span>
+          <span className="text-[10px] text-foreground/30">{elements.length} elements</span>
           {selectedElement && (
             <>
-              <span className="text-[10px] text-white/20">•</span>
-              <span className="text-[10px] text-white/30 capitalize">{selectedElement.type} selected</span>
+              <span className="text-[10px] text-foreground/20">•</span>
+              <span className="text-[10px] text-foreground/30 capitalize">{selectedElement.type} selected</span>
             </>
           )}
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-[10px] text-white/20">
+          <span className="text-[10px] text-foreground/20">
             {historyIndex > 0 ? `${historyIndex} undo` : "No changes"}
           </span>
         </div>

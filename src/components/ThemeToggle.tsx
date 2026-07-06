@@ -10,7 +10,7 @@ export default function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <button className="p-2 rounded-xl hover:bg-white/[0.04] transition-colors">
+      <button className="p-2 rounded-xl hover:bg-muted transition-colors">
         <div className="w-4 h-4" />
       </button>
     );
@@ -21,13 +21,13 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="relative p-2 rounded-xl hover:bg-white/[0.04] transition-colors group"
+      className="relative p-2 rounded-xl hover:bg-muted transition-colors group"
       aria-label="Toggle theme"
     >
       {isDark ? (
-        <Sun className="w-4 h-4 text-white/50 group-hover:text-white transition-colors" />
+        <Sun className="w-4 h-4 text-foreground/50 group-hover:text-foreground transition-colors" />
       ) : (
-        <Moon className="w-4 h-4 text-black/50 group-hover:text-black transition-colors" />
+        <Moon className="w-4 h-4 text-foreground/50 group-hover:text-foreground transition-colors" />
       )}
     </button>
   );
