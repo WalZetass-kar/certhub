@@ -111,9 +111,8 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="w-full max-w-sm"
         >
-          <div className="text-center mb-10">
-            <div className="w-14 h-14 rounded-2xl bg-[#7A0C12]/10 flex items-center justify-center mx-auto mb-5">
-              <Award className="w-6 h-6 text-[#7A0C12]" />
+          <div className="text-center mb-10">                <div className="w-14 h-14 rounded-2xl bg-white/[0.04] flex items-center justify-center mx-auto mb-5">
+              <Award className="w-6 h-6 text-white/60" />
             </div>
             <h1 className="text-2xl font-bold text-white tracking-tight mb-1">
               Welcome to CertHub
@@ -169,7 +168,7 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                   <span className="w-full border-t border-white/[0.06]" />
                 </div>
                 <div className="relative flex justify-center">
-                  <span className="bg-[#0A0A0A] px-3 text-xs text-white/30">or</span>
+                  <span className="bg-[#0A0A0A] px-3 text-xs text-white/20">or</span>
                 </div>
               </div>
 

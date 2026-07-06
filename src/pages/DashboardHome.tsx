@@ -85,10 +85,10 @@ export default function DashboardHome() {
   ];
 
   const quickActions = [
-    { label: "Issue Certificate", icon: Award, color: "text-[#7A0C12]", bg: "bg-[#7A0C12]/10", href: "/dashboard/certificates" },
-    { label: "Create Template", icon: FileText, color: "text-blue-400", bg: "bg-blue-500/10", href: "/dashboard/editor" },
-    { label: "Import Participants", icon: Users, color: "text-emerald-400", bg: "bg-emerald-500/10", href: "/dashboard/participants" },
-    { label: "Bulk Generate", icon: Download, color: "text-amber-400", bg: "bg-amber-500/10", href: "/dashboard/certificates" },
+    { label: "Issue Certificate", icon: Award, href: "/dashboard/certificates" },
+    { label: "Create Template", icon: FileText, href: "/dashboard/editor" },
+    { label: "Import Participants", icon: Users, href: "/dashboard/participants" },
+    { label: "Bulk Generate", icon: Download, href: "/dashboard/certificates" },
   ];
 
   const monthLabels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
@@ -179,10 +179,10 @@ export default function DashboardHome() {
               onClick={() => navigate(action.href)}
               className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-white/[0.06] hover:bg-white/[0.04] transition-all duration-200 group"
             >
-              <div className={`w-8 h-8 rounded-lg ${action.bg} flex items-center justify-center ${action.color}`}>
+              <div className="w-8 h-8 rounded-lg bg-white/[0.04] flex items-center justify-center text-white/40 group-hover:text-white transition-colors">
                 <Icon className="w-4 h-4" />
               </div>
-              <span className="text-sm font-medium text-white/70 group-hover:text-white transition-colors">{action.label}</span>
+              <span className="text-sm font-medium text-white/50 group-hover:text-white transition-colors">{action.label}</span>
             </motion.button>
           );
         })}
@@ -203,11 +203,11 @@ export default function DashboardHome() {
               className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5 lg:p-6 text-left hover:bg-white/[0.04] transition-all duration-200"
             >
               <div className="flex items-center justify-between mb-4">
-                <div className="w-9 h-9 rounded-xl bg-[#7A0C12]/10 flex items-center justify-center">
-                  <Icon className="w-4 h-4 text-[#7A0C12]" />
+                <div className="w-9 h-9 rounded-xl bg-white/[0.04] flex items-center justify-center">
+                  <Icon className="w-4 h-4" />
                 </div>
                 <div className={`flex items-center gap-0.5 text-xs font-medium ${
-                  stat.trend === "up" ? "text-emerald-400" : "text-red-400"
+                  stat.trend === "up" ? "text-white/40" : "text-white/30"
                 }`}>
                   {stat.trend === "up" ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
                   {stat.change}

@@ -80,7 +80,7 @@ export default function Templates() {
               onClick={() => setActiveCategory(cat)}
               className={`px-4 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 ${
                 activeCategory === cat
-                  ? "bg-[#7A0C12]/10 text-[#7A0C12] border border-[#7A0C12]/20"
+                  ? "bg-white/[0.08] text-white border border-white/[0.1]"
                   : "text-white/40 hover:text-white hover:bg-white/[0.04] border border-transparent"
               }`}
             >
@@ -102,13 +102,13 @@ export default function Templates() {
           <div className="flex items-center gap-1 bg-white/[0.04] rounded-lg p-0.5">
             <button
               onClick={() => setViewMode("grid")}
-              className={`p-1.5 rounded-lg transition-colors ${viewMode === "grid" ? "bg-[#7A0C12]/10 text-[#7A0C12]" : "text-white/30 hover:text-white"}`}
+              className={`p-1.5 rounded-lg transition-colors ${viewMode === "grid" ? "bg-white/[0.08] text-white" : "text-white/30 hover:text-white"}`}
             >
               <Grid3X3 className="w-3.5 h-3.5" />
             </button>
             <button
               onClick={() => setViewMode("list")}
-              className={`p-1.5 rounded-lg transition-colors ${viewMode === "list" ? "bg-[#7A0C12]/10 text-[#7A0C12]" : "text-white/30 hover:text-white"}`}
+              className={`p-1.5 rounded-lg transition-colors ${viewMode === "list" ? "bg-white/[0.08] text-white" : "text-white/30 hover:text-white"}`}
             >
               <List className="w-3.5 h-3.5" />
             </button>

@@ -2,9 +2,8 @@ import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import {
   Users, Search, Plus, Download, Upload,
-  MoreHorizontal, Mail, Edit, Trash2,
-  ChevronDown, CheckSquare, Square, Loader2,
-  FileSpreadsheet, AlertCircle
+  Mail, Edit, Trash2,
+  ChevronDown, CheckSquare, Square, Loader2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";

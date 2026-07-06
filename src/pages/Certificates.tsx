@@ -14,10 +14,10 @@ import { useNavigate } from "react-router";
 import { toast } from "sonner";
 
 const statusColors: Record<string, string> = {
-  verified: "bg-emerald-500/10 text-emerald-400",
-  issued: "bg-blue-500/10 text-blue-400",
-  draft: "bg-zinc-500/10 text-zinc-400",
-  expired: "bg-red-500/10 text-red-400",
+  verified: "bg-white/[0.08] text-white/70",
+  issued: "bg-white/[0.06] text-white/60",
+  draft: "bg-white/[0.04] text-white/40",
+  expired: "bg-white/[0.03] text-white/30",
 };
 
 export default function Certificates() {
@@ -129,7 +129,7 @@ export default function Certificates() {
             <div className="w-px h-4 bg-white/[0.06]" />
             <button onClick={handleBulkIssue} className="text-xs text-blue-400 hover:text-blue-300 font-medium">Issue All</button>
             <button onClick={handleBulkDelete} className="text-xs text-red-400 hover:text-red-300 font-medium">Delete All</button>
-            <button onClick={() => setSelectedIds(new Set())} className="text-xs text-white/30 hover:text-white">Cancel</button>
+            <button            onClick={() => setSelectedIds(new Set())} className="text-xs text-white/40 hover:text-white">Cancel</button>
           </motion.div>
         )}
       </AnimatePresence>
@@ -291,13 +291,14 @@ export default function Certificates() {
         </div>
         <div className="flex items-center justify-between px-6 py-4 border-t border-white/[0.06]">
           <p className="text-xs text-white/30">
-            {stats ? `Showing ${filtered.length} of ${stats.total} certificates` : "Loading..."}
+            {stats ? `${filtered.length} of ${stats.total} certificates` : "Loading..."}
           </p>
-          <div className="flex items-center gap-2">
-            <button className="px-3 py-1.5 rounded-lg border border-white/[0.06] text-xs text-white/40 hover:text-white hover:bg-white/[0.04] transition-colors">Previous</button>
-            <button className="px-3 py-1.5 rounded-lg bg-[#7A0C12]/10 border border-[#7A0C12]/30 text-xs text-[#7A0C12]">1</button>
-            <button className="px-3 py-1.5 rounded-lg border border-white/[0.06] text-xs text-white/40 hover:text-white hover:bg-white/[0.04] transition-colors">2</button>
-            <button className="px-3 py-1.5 rounded-lg border border-white/[0.06] text-xs text-white/40 hover:text-white hover:bg-white/[0.04] transition-colors">Next</button>
+          <div className="flex items-center gap-1.5">
+            <button className="px-2.5 py-1.5 rounded-lg border border-white/[0.06] text-xs text-white/40 hover:text-white hover:bg-white/[0.04] transition-colors">←</button>
+            <button className="w-7 h-7 rounded-lg bg-white/[0.06] text-xs text-white/70 font-medium">1</button>
+            <button className="w-7 h-7 rounded-lg hover:bg-white/[0.04] text-xs text-white/40 transition-colors">2</button>
+            <button className="w-7 h-7 rounded-lg hover:bg-white/[0.04] text-xs text-white/40 transition-colors">3</button>
+            <button className="px-2.5 py-1.5 rounded-lg border border-white/[0.06] text-xs text-white/40 hover:text-white hover:bg-white/[0.04] transition-colors">→</button>
           </div>
         </div>
       </motion.div>

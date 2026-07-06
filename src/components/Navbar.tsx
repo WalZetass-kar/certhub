@@ -32,7 +32,7 @@ export default function Navbar() {
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? "bg-[#0A0A0A]/80 backdrop-blur-xl border-b border-white/[0.06]"
+          ? "bg-[#0A0A0A] border-b border-white/[0.06]"
           : "bg-transparent"
       }`}
     >

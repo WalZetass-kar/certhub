@@ -86,7 +86,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 py-4 px-3 space-y-1 overflow-y-auto">
+        <nav className="flex-1 py-4 px-3 space-y-0.5 overflow-y-auto">
           {sidebarLinks.map((link) => {
             const Icon = link.icon;
             return (
@@ -95,8 +95,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 onClick={() => navigate(link.href)}
                 className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
                   isActive(link.href)
-                    ? "bg-[#7A0C12]/10 text-[#7A0C12]"
-                    : "text-white/50 hover:text-white hover:bg-white/[0.04]"
+                    ? "bg-white/[0.06] text-white"
+                    : "text-white/40 hover:text-white hover:bg-white/[0.03]"
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -109,7 +109,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         {/* User section */}
         <div className="p-3 border-t border-white/[0.06]">
           <div className="flex items-center gap-3 px-3.5 py-2.5">
-            <div className="w-8 h-8 rounded-full bg-[#7A0C12]/20 flex items-center justify-center text-xs font-medium text-[#7A0C12]">
+            <div className="w-8 h-8 rounded-full bg-white/[0.08] flex items-center justify-center text-xs font-medium text-white/60">
               {user?.name?.[0]?.toUpperCase() || "U"}
             </div>
             <div className="flex-1 min-w-0">
@@ -134,7 +134,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Topbar */}
-        <header className="h-16 lg:h-20 border-b border-white/[0.06] flex items-center justify-between px-4 lg:px-8 bg-[#0A0A0A]/80 backdrop-blur-xl sticky top-0 z-30">
+        <header className="h-16 lg:h-20 border-b border-white/[0.06] flex items-center justify-between px-4 lg:px-8 bg-[#0A0A0A] sticky top-0 z-30">
           <div className="flex items-center gap-4">
             <button
               onClick={() => setIsSidebarOpen(true)}
@@ -159,7 +159,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#7A0C12]" />
             </button>
             <button className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-white/[0.04] transition-colors">
-              <div className="w-7 h-7 rounded-full bg-[#7A0C12]/20 flex items-center justify-center text-xs font-medium text-[#7A0C12]">
+              <div className="w-7 h-7 rounded-full bg-white/[0.08] flex items-center justify-center text-xs font-medium text-white/50">
                 {user?.name?.[0]?.toUpperCase() || "U"}
               </div>
               <ChevronDown className="w-3.5 h-3.5 text-white/30 hidden lg:block" />
