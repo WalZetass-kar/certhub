@@ -19,6 +19,7 @@ const Certificates = lazy(() => import("./pages/Certificates.tsx"));
 const Templates = lazy(() => import("./pages/Templates.tsx"));
 const Participants = lazy(() => import("./pages/Participants.tsx"));
 const Settings = lazy(() => import("./pages/Settings.tsx"));
+const CertificateEditor = lazy(() => import("./pages/CertificateEditor.tsx"));
 const VerifyCertificate = lazy(() => import("./pages/VerifyCertificate.tsx"));
 const DashboardLayout = lazy(() => import("./components/DashboardLayout.tsx"));
 const AuthGuard = lazy(() => import("./components/AuthGuard.tsx"));
@@ -80,6 +81,8 @@ createRoot(document.getElementById("root")!).render(
               <Route path="/dashboard/templates" element={<AuthGuard><DashboardLayout><Templates /></DashboardLayout></AuthGuard>} />
               <Route path="/dashboard/participants" element={<AuthGuard><DashboardLayout><Participants /></DashboardLayout></AuthGuard>} />
               <Route path="/dashboard/settings" element={<AuthGuard><DashboardLayout><Settings /></DashboardLayout></AuthGuard>} />
+              <Route path="/dashboard/editor" element={<AuthGuard><CertificateEditor /></AuthGuard>} />
+              <Route path="/dashboard/editor/:id" element={<AuthGuard><CertificateEditor /></AuthGuard>} />
               
               <Route path="*" element={<NotFound />} />
             </Routes>
