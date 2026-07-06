@@ -45,7 +45,7 @@ export const generatePdf = action({
       success: true,
       certificateId: c.certificateId,
       recipientName: c.recipientName,
-      data: Buffer.from(pdfContent).toString("base64"),
+      data: btoa(unescape(encodeURIComponent(pdfContent))),
       type: "text/plain",
     };
   },
