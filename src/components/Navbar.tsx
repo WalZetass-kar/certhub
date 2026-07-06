@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "@/hooks/use-auth";
+import ThemeToggle from "@/components/ThemeToggle";
 import logo from "@/assets/logo.svg";
 
 const navLinks = [
@@ -69,7 +70,8 @@ export default function Navbar() {
           </nav>
 
           {/* Desktop Actions */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-2">
+            <ThemeToggle />
             {isAuthenticated ? (
               <Button
                 onClick={() => navigate("/dashboard")}
