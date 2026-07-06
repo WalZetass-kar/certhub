@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from "framer-motion";
 import { 
-  ArrowRight, Award, BadgeCheck, Check, ChevronDown, 
-  Crown, Download, Eye, FileText, Layers, Mail,
-  QrCode, Shield, Upload, Users, Zap, 
-  Layout, Palette, Share2, Image, 
-  BarChart3, CalendarDays, Minus, Plus, Sparkles,
+  ArrowRight, Award, BadgeCheck, Check,
+  BarChart3, Download, Upload,
+  FileText, Mail,
+  QrCode, Shield, Users,
+  Layout, Image, Palette,
+  Minus, Plus, Sparkles,
   Github, Twitter, Linkedin
 } from "lucide-react";
 import { Button } from "@/components/ui/button";

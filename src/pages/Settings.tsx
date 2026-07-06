@@ -6,6 +6,7 @@ import {
   Edit3, Trash2, LogOut
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PromptDialog } from "@/components/PromptDialog";
 import { useAuth } from "@/hooks/use-auth";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
@@ -16,6 +17,8 @@ export default function Settings() {
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
   const [activeSection, setActiveSection] = useState<string | null>(null);
+  const [showInviteDialog, setShowInviteDialog] = useState(false);
+  const [editOrgField, setEditOrgField] = useState<{ key: string; label: string; value: string } | null>(null);
 
   const orgId = user?.organizationId;
   const org = useQuery(api.organizations.get, orgId ? { id: orgId as any } : "skip");
@@ -31,13 +34,10 @@ export default function Settings() {
     toast.success("Organization updated");
   };
 
-  const handleInvite = async () => {
+  const handleInvite = async (values: Record<string, string>) => {
     if (!orgId) return;
-    const email = prompt("Enter email address to invite:");
-    if (!email) return;
-    const role = prompt("Enter role (admin/editor/viewer):") || "editor";
-    await inviteMember({ organizationId: orgId as any, email, role: role as any });
-    toast.success(`Invitation sent to ${email}`);
+    await inviteMember({ organizationId: orgId as any, email: values.email, role: (values.role || "editor") as any });
+    toast.success(`Invitation sent to ${values.email}`);
   };
 
   const handleRemoveMember = async (teamId: string) => {
@@ -96,10 +96,7 @@ export default function Settings() {
                       <p className="text-sm text-foreground/30 mt-0.5">{field.value || "Not set"}</p>
                     </div>
                     <button
-                      onClick={() => {
-                        const newValue = prompt(`${field.label}:`, field.value);
-                        if (newValue !== null) handleUpdateOrg(field.key, newValue);
-                      }}
+                      onClick={() => setEditOrgField({ key: field.key, label: field.label, value: field.value })}
                       className="text-xs text-foreground/30 hover:text-foreground p-2 rounded-lg hover:bg-muted transition-colors"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
@@ -114,7 +111,7 @@ export default function Settings() {
             <div className="space-y-6 max-w-2xl">
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-semibold text-foreground">Team Members</h2>
-                <Button onClick={handleInvite} className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl h-9 text-xs">
+                <Button onClick={() => setShowInviteDialog(true)} className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl h-9 text-xs">
                   <Plus className="w-3.5 h-3.5 mr-1.5" />
                   Invite Member
                 </Button>
@@ -255,6 +252,37 @@ export default function Settings() {
           </motion.div>
         </>
       )}
+
+      {/* Invite Member Dialog */}
+      <PromptDialog
+        open={showInviteDialog}
+        onOpenChange={setShowInviteDialog}
+        title="Invite Team Member"
+        description="Send an invitation to join your organization"
+        fields={[
+          { key: "email", label: "Email address", placeholder: "colleague@company.com", type: "email" },
+          { key: "role", label: "Role", placeholder: "admin, editor, or viewer" },
+        ]}
+        onConfirm={handleInvite}
+        confirmLabel="Send Invite"
+      />
+
+      {/* Edit Org Field Dialog */}
+      <PromptDialog
+        open={!!editOrgField}
+        onOpenChange={(open) => { if (!open) setEditOrgField(null); }}
+        title={`Edit ${editOrgField?.label || ""}`}
+        fields={[
+          { key: "value", label: editOrgField?.label || "", defaultValue: editOrgField?.value },
+        ]}
+        onConfirm={async (values) => {
+          if (editOrgField) {
+            await handleUpdateOrg(editOrgField.key, values.value);
+            setEditOrgField(null);
+          }
+        }}
+        confirmLabel="Save"
+      />
     </div>
   );
 }

@@ -6,6 +6,7 @@ import {
   ChevronDown, CheckSquare, Square, Loader2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PromptDialog } from "@/components/PromptDialog";
 import { useAuth } from "@/hooks/use-auth";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
@@ -17,6 +18,8 @@ export default function Participants() {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [showBulkActions, setShowBulkActions] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [showAddDialog, setShowAddDialog] = useState(false);
+  const [editParticipant, setEditParticipant] = useState<{ id: string; name: string } | null>(null);
 
   const orgId = user?.organizationId;
   const participants = useQuery(api.participants.list,
@@ -90,13 +93,17 @@ export default function Participants() {
     setSelectedIds(new Set());
   };
 
-  const handleAddParticipant = async () => {
-    const name = prompt("Enter participant name:");
-    if (!name || !orgId) return;
-    const email = prompt("Enter email:");
-    if (!email) return;
-    await createParticipant({ name, email, organizationId: orgId as any });
-    toast.success(`${name} added as participant`);
+  const handleAddParticipant = async (values: Record<string, string>) => {
+    if (!orgId) return;
+    await createParticipant({ name: values.name, email: values.email, organizationId: orgId as any });
+    toast.success(`${values.name} added as participant`);
+  };
+
+  const handleEditParticipant = async (values: Record<string, string>) => {
+    if (!editParticipant) return;
+    await updateParticipant({ id: editParticipant.id as any, name: values.name });
+    toast.success("Updated");
+    setEditParticipant(null);
   };
 
   return (
@@ -134,7 +141,7 @@ export default function Participants() {
             Export
           </Button>
           <Button
-            onClick={handleAddParticipant}
+            onClick={() => setShowAddDialog(true)}
             className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl h-10 text-sm"
           >
             <Plus className="w-4 h-4 mr-2" />
@@ -238,13 +245,7 @@ export default function Participants() {
                     <td className="px-6 py-4 text-right">
                       <div className="flex items-center justify-end gap-1">
                         <button
-                          onClick={async () => {
-                            const newName = prompt("New name:", p.name);
-                            if (newName && typeof newName === "string") {
-                              await updateParticipant({ id: p._id, name: newName });
-                              toast.success("Updated");
-                            }
-                          }}
+                          onClick={() => setEditParticipant({ id: p._id, name: p.name })}
                           className="p-1.5 rounded-lg hover:bg-muted text-foreground/30 hover:text-foreground transition-colors"
                         >
                           <Edit className="w-4 h-4" />
@@ -274,6 +275,33 @@ export default function Participants() {
           </div>
         </div>
       </motion.div>
+
+      {/* Add Participant Dialog */}
+      <PromptDialog
+        open={showAddDialog}
+        onOpenChange={setShowAddDialog}
+        title="Add Participant"
+        description="Enter the participant's details"
+        fields={[
+          { key: "name", label: "Name", placeholder: "John Doe" },
+          { key: "email", label: "Email", placeholder: "john@example.com", type: "email" },
+        ]}
+        onConfirm={handleAddParticipant}
+        confirmLabel="Add"
+      />
+
+      {/* Edit Participant Dialog */}
+      <PromptDialog
+        open={!!editParticipant}
+        onOpenChange={(open) => { if (!open) setEditParticipant(null); }}
+        title="Edit Participant"
+        description="Update the participant's name"
+        fields={[
+          { key: "name", label: "Name", defaultValue: editParticipant?.name },
+        ]}
+        onConfirm={handleEditParticipant}
+        confirmLabel="Save"
+      />
     </div>
   );
 }
